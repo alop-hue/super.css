@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dracula">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-glass">
+  <div class="navbar-brand text-gradient-primary font-900">super.profile</div>
+  <div class="navbar-nav">
+    <a class="navbar-link">Home</a>
+    <a class="navbar-link active">Profile</a>
+    <a class="navbar-link">Network</a>
+    <a class="navbar-link">Messages</a>
+  </div>
+</nav>
+
+<div class="container mx-auto p-6">
+
+  <div class="card p-8 mb-6 bg-gradient-purple-pink text-white rounded-2xl">
+    <div class="flex items-center gap-6">
+      <div class="avatar avatar-2xl bg-white text-purple-800 font-900 text-3xl">JD</div>
+      <div>
+        <h1 class="text-3xl font-900">Jane Doe</h1>
+        <p class="text-lg opacity-90">Senior Product Designer</p>
+        <p class="text-sm opacity-75">San Francisco, CA · Joined March 2024</p>
+        <div class="flex gap-2 mt-2">
+          <span class="badge badge-white badge-sm">Design</span>
+          <span class="badge badge-white badge-sm">Frontend</span>
+          <span class="badge badge-white badge-sm">UI/UX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-group mb-6">
+    <div class="stat vfx-lift">
+      <div class="stat-label">Projects</div>
+      <div class="stat-value">47</div>
+      <div class="stat-desc">Completed this year</div>
+    </div>
+    <div class="stat vfx-lift">
+      <div class="stat-label">Followers</div>
+      <div class="stat-value">2,847</div>
+      <div class="stat-desc text-success">↑ 12% this month</div>
+    </div>
+    <div class="stat vfx-lift">
+      <div class="stat-label">Following</div>
+      <div class="stat-value">384</div>
+      <div class="stat-desc">Industry peers</div>
+    </div>
+    <div class="stat vfx-lift">
+      <div class="stat-label">Reputation</div>
+      <div class="stat-value">4.9</div>
+      <div class="stat-desc text-success">★ Top 5%</div>
+    </div>
+  </div>
+
+  <div class="tabs mb-6">
+    <a class="tab tab-active">Overview</a>
+    <a class="tab">Projects</a>
+    <a class="tab">Activity</a>
+    <a class="tab">Documents</a>
+    <a class="tab">Settings</a>
+  </div>
+
+  <div class="grid grid-cols-3 gap-6">
+    <div class="col-span-2">
+      <div class="card p-6 mb-6">
+        <h3 class="font-bold text-lg mb-3">About</h3>
+        <p class="text-sm text-muted">Senior Product Designer with 8+ years of experience creating digital products. Passionate about design systems, accessibility, and user-centered design. Currently leading the design team at a fast-growing startup.</p>
+      </div>
+
+      <div class="card p-6">
+        <h3 class="font-bold text-lg mb-4">Recent Activity</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">2 hours ago</div>
+            <div class="timeline-title">Completed project "Design System v3"</div>
+            <div class="timeline-text">Migrated 200+ components to super.css</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">Yesterday</div>
+            <div class="timeline-title">Published article on Medium</div>
+            <div class="timeline-text">"The Future of Utility-First CSS"</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">3 days ago</div>
+            <div class="timeline-title">Started new project "Dashboard Redesign"</div>
+            <div class="timeline-text">Using super.css themes for client demo</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">1 week ago</div>
+            <div class="timeline-title">Spoke at CSS Conf 2026</div>
+            <div class="timeline-text">"Zero-JS CSS Frameworks" talk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card p-6 mb-6">
+        <h3 class="font-bold text-lg mb-3">Skills</h3>
+        <div class="flex flex-col gap-3">
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>UI Design</span><span>95%</span></div>
+            <div class="progress"><div class="progress-bar bg-primary" style="width:95%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>CSS/Sass</span><span>90%</span></div>
+            <div class="progress"><div class="progress-bar bg-accent" style="width:90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>Prototyping</span><span>85%</span></div>
+            <div class="progress"><div class="progress-bar bg-success" style="width:85%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>React</span><span>75%</span></div>
+            <div class="progress"><div class="progress-bar bg-warning" style="width:75%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <h3 class="font-bold text-lg mb-3">Connect</h3>
+        <div class="flex gap-2 flex-wrap">
+          <a class="social-icon text-sm">GH</a>
+          <a class="social-icon text-sm">TW</a>
+          <a class="social-icon text-sm">LI</a>
+          <a class="social-icon text-sm">DB</a>
+          <a class="social-icon text-sm">IG</a>
+        </div>
+        <hr class="divider my-3">
+        <button class="btn btn-primary btn-block btn-sm">Follow</button>
+        <button class="btn btn-outline btn-block btn-sm mt-2">Message</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

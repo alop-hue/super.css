@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-minimal">
+  <div class="navbar-brand text-gradient-primary font-900">super.settings</div>
+  <div class="navbar-nav">
+    <a class="navbar-link">Dashboard</a>
+    <a class="navbar-link active">Settings</a>
+    <a class="navbar-link">Account</a>
+  </div>
+</nav>
+
+<div class="container mx-auto p-6 max-w-4xl">
+
+  <div class="mb-6">
+    <h1 class="text-3xl font-900">Settings</h1>
+    <p class="text-muted">Manage your account preferences and configuration</p>
+  </div>
+
+  <div class="flex gap-1 mb-6" style="border-bottom:2px solid var(--border);">
+    <button class="tab tab-active">Profile</button>
+    <button class="tab">Account</button>
+    <button class="tab">Notifications</button>
+    <button class="tab">Privacy</button>
+    <button class="tab">Billing</button>
+  </div>
+
+  <div class="flex flex-col gap-6">
+
+    <div class="card p-6">
+      <h3 class="font-bold text-lg mb-4">Profile Information</h3>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="text-sm font-semibold mb-1 block">First Name</label>
+          <input class="input w-full" value="John">
+        </div>
+        <div>
+          <label class="text-sm font-semibold mb-1 block">Last Name</label>
+          <input class="input w-full" value="Doe">
+        </div>
+        <div>
+          <label class="text-sm font-semibold mb-1 block">Email</label>
+          <input class="input w-full" type="email" value="john@example.com">
+        </div>
+        <div>
+          <label class="text-sm font-semibold mb-1 block">Phone</label>
+          <input class="input w-full" value="+1 (555) 123-4567">
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="text-sm font-semibold mb-1 block">Bio</label>
+        <textarea class="textarea w-full" rows="3">Senior developer passionate about CSS and design systems.</textarea>
+      </div>
+      <button class="btn btn-primary">Save Changes</button>
+    </div>
+
+    <div class="card p-6">
+      <h3 class="font-bold text-lg mb-4">Preferences</h3>
+      <div class="flex flex-col gap-4">
+        <label class="switch-labeled">
+          <input type="checkbox" class="switch-enhanced" checked>
+          <span class="switch-label">Email Notifications</span>
+        </label>
+        <label class="switch-labeled">
+          <input type="checkbox" class="switch-enhanced switch-enhanced-secondary" checked>
+          <span class="switch-label">Push Notifications</span>
+        </label>
+        <label class="switch-labeled">
+          <input type="checkbox" class="switch-enhanced switch-enhanced-accent">
+          <span class="switch-label">SMS Alerts</span>
+        </label>
+        <label class="switch-labeled">
+          <input type="checkbox" class="switch-enhanced switch-enhanced-success" checked>
+          <span class="switch-label">Weekly Newsletter</span>
+        </label>
+        <label class="switch-labeled">
+          <input type="checkbox" class="switch-enhanced switch-enhanced-error">
+          <span class="switch-label">Marketing Emails</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <h3 class="font-bold text-lg mb-4">Appearance</h3>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm font-semibold mb-1 block">Theme</label>
+          <select class="select-enhanced w-full">
+            <option>Light (Default)</option>
+            <option>Dark</option>
+            <option>System</option>
+            <option>Nord</option>
+            <option>Dracula</option>
+            <option>Cyberpunk</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-semibold mb-1 block">Language</label>
+          <select class="select-enhanced w-full">
+            <option>English</option>
+            <option>Spanish</option>
+            <option>French</option>
+            <option>German</option>
+            <option>Japanese</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-semibold mb-1 block">Font Size</label>
+          <select class="select-enhanced w-full">
+            <option>Small</option>
+            <option selected>Medium</option>
+            <option>Large</option>
+            <option>Extra Large</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-semibold mb-1 block">Layout</label>
+          <select class="select-enhanced w-full">
+            <option>Default</option>
+            <option>Compact</option>
+            <option>Comfortable</option>
+          </select>
+        </div>
+      </div>
+      <hr class="divider my-4">
+      <div class="flex flex-col gap-3">
+        <label class="switch-labeled">
+          <input type="checkbox" class="switch-enhanced" checked>
+          <span class="switch-label">Reduce Motion</span>
+        </label>
+        <label class="switch-labeled">
+          <input type="checkbox" class="switch-enhanced switch-enhanced-secondary">
+          <span class="switch-label">High Contrast Mode</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <h3 class="font-bold text-lg mb-4">Danger Zone</h3>
+      <p class="text-sm text-muted mb-4">Once you delete your account, there is no going back. Please be certain.</p>
+      <div class="flex gap-2">
+        <button class="btn btn-error">Delete Account</button>
+        <button class="btn btn-outline">Export Data</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

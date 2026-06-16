@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ocean">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-glass-primary">
+  <div class="navbar-brand text-gradient-ocean font-900">super.faq</div>
+  <div class="navbar-nav">
+    <a class="navbar-link">Home</a>
+    <a class="navbar-link">Docs</a>
+    <a class="navbar-link active">FAQ</a>
+    <a class="navbar-link">Support</a>
+  </div>
+  <button class="btn btn-primary btn-sm">Contact</button>
+</nav>
+
+<div class="container mx-auto p-6 py-10 max-w-3xl">
+
+  <div class="text-center mb-8">
+    <h1 class="text-5xl font-900 mb-2 text-gradient-ocean">Frequently Asked Questions</h1>
+    <p class="text-muted text-lg">Everything you need to know about super.css</p>
+  </div>
+
+  <div class="relative mb-8">
+    <input class="input w-full input-lg" placeholder="Search questions..." style="padding-left:2.5rem;">
+    <span class="absolute" style="left:1rem;top:50%;transform:translateY(-50%);font-size:1.2rem;">🔍</span>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header active">What is super.css?</button>
+      <div class="accordion-body" style="max-height:500px;opacity:1;">super.css is a pure CSS framework with 108K+ utility classes, 35+ built-in themes, zero JavaScript dependencies, and zero build step. It's designed to make web development faster and more maintainable.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">How do I install super.css?</button>
+      <div class="accordion-body">Simply add <code class="docs-inline-code">&lt;link rel="stylesheet" href="super.css"&gt;</code> to your HTML head section. No npm install, no build tools, no JavaScript required. It works with any framework or plain HTML.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">Do I need to know JavaScript?</button>
+      <div class="accordion-body">No! super.css is 100% CSS. All components, animations, and interactions are powered purely by CSS. No JavaScript knowledge needed. You can build complete, functional websites using only HTML and CSS.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">How many themes are available?</button>
+      <div class="accordion-body">super.css comes with 35+ built-in themes including light, dark, forest, ocean, sunset, midnight, candy, retro, dracula, winter, cyberpunk, synthwave, valentine, nord, and many more. You can switch themes by changing the <code class="docs-inline-code">data-theme</code> attribute.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">Can I use super.css with React, Vue, or other frameworks?</button>
+      <div class="accordion-body">Absolutely! super.css works with any framework or library since it's just CSS classes. Use it with React, Vue, Angular, Svelte, or plain HTML. It integrates seamlessly into any project without configuration.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">Is super.css responsive?</button>
+      <div class="accordion-body">Yes, super.css is fully responsive. It includes responsive utility classes with breakpoints at sm, md, lg, xl, and 2xl. All components are designed to work on any screen size out of the box.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">Does super.css support RTL?</button>
+      <div class="accordion-body">Yes, super.css has full RTL (right-to-left) support. Add the <code class="docs-inline-code">dir="rtl"</code> attribute to your HTML tag, and all components will automatically flip to support RTL languages.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">Is super.css free to use?</button>
+      <div class="accordion-body">Yes, super.css is completely free for both personal and commercial projects. It's open source and licensed under MIT. You can use it in any project without attribution, though we appreciate it!</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">What browsers are supported?</button>
+      <div class="accordion-body">super.css supports all modern browsers including Chrome, Firefox, Safari, Edge, and Opera. It uses standard CSS features that are widely supported. No polyfills or vendor prefixes are needed.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">How do I customize themes?</button>
+      <div class="accordion-body">You can customize themes by overriding CSS variables. super.css uses CSS custom properties for all colors, spacing, typography, and more. Simply redefine the variables you want to change, and the entire theme updates accordingly.</div>
+    </div>
+  </div>
+
+  <hr class="divider my-8">
+
+  <div class="card p-6 text-center bg-gradient-cyan-blue text-white">
+    <h3 class="text-2xl font-bold mb-2">Still have questions?</h3>
+    <p class="mb-4 opacity-90">We're here to help. Reach out to our support team.</p>
+    <div class="flex gap-2 justify-center">
+      <button class="btn btn-white">Contact Support</button>
+      <button class="btn btn-ghost">View Docs</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

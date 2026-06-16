@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunset">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-dark-glass">
+  <div class="navbar-brand text-gradient-fire font-900">super.notify</div>
+  <div class="navbar-nav">
+    <a class="navbar-link">Dashboard</a>
+    <a class="navbar-link active">Notifications</a>
+    <a class="navbar-link">Activity</a>
+  </div>
+  <div class="flex gap-3 items-center">
+    <div class="indicator indicator-accent">
+      <button class="btn btn-ghost btn-sm">Notifications</button>
+      <span class="indicator-item">8</span>
+    </div>
+    <div class="avatar avatar-sm bg-primary text-white font-bold">U</div>
+  </div>
+</nav>
+
+<div class="container mx-auto p-6 max-w-3xl">
+
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <h1 class="text-3xl font-900">Notifications</h1>
+      <p class="text-muted text-sm">Stay updated with your latest activity</p>
+    </div>
+    <div class="flex gap-2">
+      <button class="btn btn-primary btn-sm">Mark All Read</button>
+      <button class="btn btn-ghost btn-sm">Settings</button>
+    </div>
+  </div>
+
+  <div class="flex gap-4 mb-6">
+    <div class="flex-1 card p-4 text-center">
+      <div class="stat-value text-primary">24</div>
+      <div class="stat-label">Total Today</div>
+    </div>
+    <div class="flex-1 card p-4 text-center">
+      <div class="stat-value text-warning">8</div>
+      <div class="stat-label">Unread</div>
+    </div>
+    <div class="flex-1 card p-4 text-center">
+      <div class="stat-value text-success">142</div>
+      <div class="stat-label">This Week</div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-3 mb-8">
+
+    <div class="alert alert-primary">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-primary"></div>
+          <div>
+            <p class="text-sm font-semibold">New comment on your project</p>
+            <p class="text-xs opacity-80">Sarah commented on "Design System v3" · 2 min ago</p>
+          </div>
+        </div>
+        <span class="badge badge-sm badge-primary">New</span>
+      </div>
+    </div>
+
+    <div class="alert alert-success">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-success"></div>
+          <div>
+            <p class="text-sm font-semibold">Deployment successful</p>
+            <p class="text-xs opacity-80">Production environment updated to v2.4.1 · 15 min ago</p>
+          </div>
+        </div>
+        <span class="badge badge-sm badge-success">Done</span>
+      </div>
+    </div>
+
+    <div class="alert alert-warning">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-warning"></div>
+          <div>
+            <p class="text-sm font-semibold">Storage limit approaching</p>
+            <p class="text-xs opacity-80">You've used 85% of your storage quota · 1 hour ago</p>
+          </div>
+        </div>
+        <span class="badge badge-sm badge-warning">Warning</span>
+      </div>
+    </div>
+
+    <div class="alert alert-error">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-error"></div>
+          <div>
+            <p class="text-sm font-semibold">Failed payment attempt</p>
+            <p class="text-xs opacity-80">Your subscription payment failed · 3 hours ago</p>
+          </div>
+        </div>
+        <span class="badge badge-sm badge-error">Action</span>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-info"></div>
+          <div>
+            <p class="text-sm font-semibold">Team invitation accepted</p>
+            <p class="text-xs opacity-80">Alex Lee joined your team · 5 hours ago</p>
+          </div>
+        </div>
+        <span class="badge badge-sm badge-info">Info</span>
+      </div>
+    </div>
+
+    <div class="alert alert-primary alert-soft">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-primary"></div>
+          <div>
+            <p class="text-sm font-semibold">New feature released</p>
+            <p class="text-xs opacity-80">Check out the new 3D flip cards · Yesterday</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-success alert-soft">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-success"></div>
+          <div>
+            <p class="text-sm font-semibold">Weekly report ready</p>
+            <p class="text-xs opacity-80">Your analytics summary is available · Yesterday</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-warning alert-soft">
+      <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-warning"></div>
+          <div>
+            <p class="text-sm font-semibold">SSL certificate expiring</p>
+            <p class="text-xs opacity-80">Renew your certificate in 14 days · 2 days ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <h2 class="text-2xl font-bold mb-4 mt-6">Toast Examples</h2>
+
+  <div class="grid grid-cols-2 gap-3 mb-6">
+    <div class="toast toast-primary">✅ Primary toast notification</div>
+    <div class="toast toast-success">✅ Success toast — action completed</div>
+    <div class="toast toast-error">❌ Error toast — something failed</div>
+    <div class="toast toast-warning">⚠️ Warning toast — check this out</div>
+    <div class="toast toast-info">ℹ️ Info toast — general update</div>
+    <div class="toast toast-top toast-left">⬆️ Top-left positioned toast</div>
+  </div>
+
+  <hr class="divider">
+
+  <h2 class="text-2xl font-bold mb-4 mt-6">Badge & Indicator Examples</h2>
+
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="card p-4 text-center">
+      <p class="text-sm font-semibold mb-2">Default</p>
+      <div class="indicator mx-auto">
+        <button class="btn btn-sm btn-ghost">Inbox</button>
+        <span class="indicator-item">3</span>
+      </div>
+    </div>
+    <div class="card p-4 text-center">
+      <p class="text-sm font-semibold mb-2">Secondary</p>
+      <div class="indicator indicator-secondary mx-auto">
+        <button class="btn btn-sm btn-ghost">Messages</button>
+        <span class="indicator-item">7</span>
+      </div>
+    </div>
+    <div class="card p-4 text-center">
+      <p class="text-sm font-semibold mb-2">Accent</p>
+      <div class="indicator indicator-accent mx-auto">
+        <button class="btn btn-sm btn-ghost">Alerts</button>
+        <span class="indicator-item">12</span>
+      </div>
+    </div>
+    <div class="card p-4 text-center">
+      <p class="text-sm font-semibold mb-2">Success</p>
+      <div class="indicator indicator-success mx-auto">
+        <button class="btn btn-sm btn-ghost">Updates</button>
+        <span class="indicator-item">5</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <span class="badge badge-primary">Primary</span>
+    <span class="badge badge-sm badge-secondary">Small</span>
+    <span class="badge badge-lg badge-accent">Large</span>
+    <span class="badge badge-pill badge-success">Pill</span>
+    <span class="badge badge-soft-primary">Soft</span>
+    <span class="badge badge-outline-primary">Outline</span>
+    <span class="badge badge-dot badge-error"></span>
+    <span class="badge badge-dot badge-warning"></span>
+    <span class="badge badge-dot badge-success"></span>
+    <span class="badge badge-dot badge-info"></span>
+  </div>
+
+</div>
+
+</body>
+</html>

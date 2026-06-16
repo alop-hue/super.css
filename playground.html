@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>super.css — Interactive Playground</title>
+  <link rel="stylesheet" href="super.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-body, #f8fafc); color: var(--text-body, #1e293b); }
+    .pg-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 0; height: 100vh; }
+    @media (max-width: 768px) { .pg-layout { grid-template-columns: 1fr; height: auto; } }
+    .pg-left { overflow-y: auto; padding: 1.5rem; border-right: 1px solid color-mix(in srgb, var(--neutral) 15%, transparent); background: var(--bg-card, #fff); }
+    .pg-right { overflow-y: auto; padding: 1.5rem; }
+    .pg-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem; }
+    .pg-title { font-size: 1.75rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .pg-badge { font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 600; }
+    .pg-section { margin-bottom: 1.5rem; }
+    .pg-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: color-mix(in srgb, currentColor 50%, transparent); margin-bottom: 0.75rem; }
+    .pg-playground textarea { width: 100%; min-height: 80px; padding: 0.75rem; border: 1px solid color-mix(in srgb, var(--neutral) 20%, transparent); border-radius: 0.5rem; font-family: 'Fira Code', monospace; font-size: 0.85rem; background: var(--bg-canvas, #f8fafc); color: inherit; resize: vertical; }
+    .pg-playground textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent); outline: none; }
+    .pg-preview { margin-top: 0.75rem; padding: 1rem; border: 2px dashed color-mix(in srgb, var(--neutral) 20%, transparent); border-radius: 0.75rem; min-height: 120px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.3s; }
+    .pg-code { margin-top: 0.75rem; }
+    .pg-code pre { padding: 0.75rem; background: #1a1a2e; color: #e2e8f0; border-radius: 0.5rem; font-size: 0.8rem; overflow-x: auto; }
+    .pg-code-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+    .pg-copy-btn { padding: 0.2rem 0.6rem; font-size: 0.7rem; border-radius: 0.375rem; border: 1px solid color-mix(in srgb, var(--neutral) 20%, transparent); cursor: pointer; background: transparent; color: inherit; transition: all 0.2s; }
+    .pg-copy-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pg-tag { display: inline-block; padding: 0.15rem 0.5rem; font-size: 0.65rem; border-radius: 0.25rem; margin: 0.15rem; cursor: pointer; transition: all 0.15s; border: 1px solid transparent; }
+    .pg-tag:hover { border-color: var(--primary); transform: scale(1.05); }
+    .pg-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.25rem; }
+    .pg-color-swatch { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.5rem; border-radius: 0.375rem; cursor: pointer; transition: all 0.15s; font-size: 0.75rem; }
+    .pg-color-swatch:hover { transform: scale(1.02); }
+    .pg-color-dot { width: 1.25rem; height: 1.25rem; border-radius: 0.25rem; flex-shrink: 0; border: 1px solid color-mix(in srgb, var(--neutral) 10%, transparent); }
+    .pg-color-name { font-weight: 600; }
+    .pg-color-class { color: color-mix(in srgb, currentColor 50%, transparent); font-family: monospace; font-size: 0.65rem; }
+    .pg-theme-btn { padding: 0.4rem 0.75rem; border-radius: 0.5rem; border: 1px solid color-mix(in srgb, var(--neutral) 20%, transparent); cursor: pointer; font-size: 0.8rem; background: var(--bg-card); color: inherit; transition: all 0.2s; }
+    .pg-theme-btn:hover, .pg-theme-btn.active { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+    .pg-component-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .pg-comp-card { padding: 1rem; border: 1px solid color-mix(in srgb, var(--neutral) 15%, transparent); border-radius: 0.75rem; }
+    .pg-comp-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .pg-comp-code { font-size: 0.7rem; color: color-mix(in srgb, currentColor 50%, transparent); font-family: monospace; background: var(--bg-canvas); padding: 0.25rem 0.5rem; border-radius: 0.25rem; display: inline-block; margin-top: 0.25rem; }
+    .pg-icon-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pg-icon { width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; border-radius: 0.375rem; background: color-mix(in srgb, var(--neutral) 8%, transparent); cursor: pointer; transition: all 0.15s; }
+    .pg-icon:hover { background: var(--primary); color: #fff; }
+    .pg-search { width: 100%; padding: 0.6rem 1rem; border: 1px solid color-mix(in srgb, var(--neutral) 20%, transparent); border-radius: 0.5rem; font-size: 0.85rem; background: var(--bg-canvas); color: inherit; }
+    .pg-search:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent); }
+    .pg-tabs { display: flex; gap: 0.25rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .pg-tab { padding: 0.5rem 1rem; border-radius: 0.5rem 0.5rem 0 0; cursor: pointer; font-size: 0.8rem; font-weight: 500; border: none; background: transparent; color: color-mix(in srgb, currentColor 60%, transparent); transition: all 0.2s; }
+    .pg-tab:hover { color: inherit; background: color-mix(in srgb, var(--neutral) 5%, transparent); }
+    .pg-tab.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+    .pg-hidden { display: none !important; }
+    .pg-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 600px) { .pg-grid-2 { grid-template-columns: 1fr; } }
+    .pg-quick-utilities { display: flex; flex-wrap: wrap; gap: 0.25rem; max-height: 300px; overflow-y: auto; }
+    .pg-util-btn { padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 0.25rem; border: 1px solid color-mix(in srgb, var(--neutral) 15%, transparent); cursor: pointer; background: transparent; color: inherit; transition: all 0.15s; font-family: monospace; }
+    .pg-util-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .badge-count { font-size: 0.65rem; background: var(--primary); color: #fff; padding: 0.1rem 0.4rem; border-radius: 999px; }
+  </style>
+</head>
+<body>
+
+<div class="pg-layout">
+  <!-- LEFT: Playground & Controls -->
+  <div class="pg-left">
+    <div class="pg-header">
+      <span class="pg-title">super.css</span>
+      <div class="flex gap-2 items-center flex-wrap">
+        <span class="pg-badge">108K+ classes</span>
+        <span class="pg-badge" style="background:var(--secondary)">Zero JS</span>
+        <span class="pg-badge" style="background:var(--accent)">v2.0</span>
+      </div>
+    </div>
+
+    <!-- Theme Switcher -->
+    <div class="pg-section">
+      <div class="pg-section-title">🎨 Theme</div>
+      <div class="flex flex-wrap gap-1" id="theme-buttons">
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="pg-tabs" id="tabs">
+      <button class="pg-tab active" data-tab="playground">▶ Playground</button>
+      <button class="pg-tab" data-tab="colors">🎨 Colors</button>
+      <button class="pg-tab" data-tab="components">🧩 Components</button>
+      <button class="pg-tab" data-tab="quick">⚡ Quick Ref</button>
+    </div>
+
+    <!-- Tab: Playground -->
+    <div class="pg-section" id="tab-playground">
+      <div class="pg-playground">
+        <div class="flex items-center gap-2 mb-2">
+          <label class="font-semibold text-sm">Enter CSS classes:</label>
+          <span class="text-xs text-muted">(space-separated)</span>
+        </div>
+        <textarea id="class-input" placeholder="e.g. bg-primary text-white p-4 rounded-xl shadow-lg hover:scale-105">bg-primary text-white p-4 rounded-xl shadow-lg</textarea>
+        <div class="flex gap-2 mt-2 flex-wrap">
+          <button class="btn btn-sm btn-primary" onclick="applyClasses()">Apply</button>
+          <button class="btn btn-sm btn-ghost" onclick="resetPreview()">Reset</button>
+          <select class="input input-sm" id="element-select" style="width:auto;" onchange="applyClasses()">
+            <option value="div">div</option>
+            <option value="button">button</option>
+            <option value="span">span</option>
+            <option value="h1">h1</option>
+            <option value="p">p</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pg-preview" id="playground-preview">
+        <div id="preview-content" class="bg-primary text-white p-4 rounded-xl shadow-lg">Hello, super.css!</div>
+      </div>
+
+      <div class="pg-code">
+        <div class="pg-code-header">
+          <span class="text-xs font-semibold text-muted">Generated HTML</span>
+          <button class="pg-copy-btn" onclick="copyCode()">📋 Copy</button>
+        </div>
+        <pre id="generated-code">&lt;div class="bg-primary text-white p-4 rounded-xl shadow-lg"&gt;Hello, super.css!&lt;/div&gt;</pre>
+      </div>
+    </div>
+
+    <!-- Tab: Colors -->
+    <div class="pg-section pg-hidden" id="tab-colors">
+      <div class="pg-section-title">Color Palette (22 colors × 10 shades)</div>
+      <input class="pg-search mb-2" id="color-search" placeholder="Search colors..." oninput="filterColors()">
+      <div class="pg-colors" id="color-grid"></div>
+    </div>
+
+    <!-- Tab: Components -->
+    <div class="pg-section pg-hidden" id="tab-components">
+      <div class="pg-section-title">UI Components</div>
+      <input class="pg-search mb-2" id="comp-search" placeholder="Search components..." oninput="filterComponents()">
+      <div class="pg-component-grid" id="component-grid"></div>
+    </div>
+
+    <!-- Tab: Quick Reference -->
+    <div class="pg-section pg-hidden" id="tab-quick">
+      <div class="pg-section-title">Quick Utility Classes</div>
+      <input class="pg-search mb-2" id="util-search" placeholder="Filter utilities..." oninput="filterUtils()">
+      <div id="util-groups"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Live Preview -->
+  <div class="pg-right" id="live-preview-area">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-bold">📱 Live Preview</h2>
+      <div class="flex gap-2 items-center">
+        <span class="text-xs text-muted">Size:</span>
+        <select class="input input-sm" style="width:70px;" onchange="resizePreview(this.value)">
+          <option value="auto">Auto</option>
+          <option value="375px">Mobile</option>
+          <option value="768px">Tablet</option>
+          <option value="1024px">Desktop</option>
+        </select>
+      </div>
+    </div>
+    <div id="preview-frame" style="overflow:auto; border:1px solid color-mix(in srgb, var(--neutral) 15%, transparent); border-radius:0.75rem; padding:1rem; min-height:400px;">
+      <div class="flex flex-wrap gap-4">
+        <!-- Component showcases rendered by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== ICONS (SVG inline) =====
+const icons = {
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>`,
+  settings: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`,
+  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>`,
+  mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
+  star: `<svg viewBox="0 0 24 24" fill="currentColor" style="width:1.25rem;height:1.25rem"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><polyline points="20 6 9 17 4 12"/></svg>`,
+  close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
+  arrowDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><polyline points="6 9 12 15 18 9"/></svg>`,
+  arrowUp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><polyline points="18 15 12 9 6 15"/></svg>`,
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`,
+  download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.25rem;height:1.25rem"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
+  external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  github: `<svg viewBox="0 0 24 24" fill="currentColor" style="width:1.25rem;height:1.25rem"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/></svg>`,
+};
+
+// ===== THEMES =====
+const themes = [
+  "light","dark","forest","ocean","sunset","midnight","candy","retro","dracula","winter","cyberpunk",
+  "cupcake","bumblebee","emerald","corporate","synthwave","valentine","halloween","garden","aqua",
+  "lofi","pastel","fantasy","wireframe","black","luxury","cmyk","autumn","business","acid","lemonade",
+  "night","coffee","dim","nord","caramellatte","abyss","silk"
+];
+
+// ===== COLOR PALETTE =====
+const palette = [
+  {name:"red",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#fef2f2","#fee2e2","#fecaca","#fca5a5","#f87171","#ef4444","#dc2626","#b91c1c","#991b1b","#7f1d1d"]},
+  {name:"pink",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#fdf2f8","#fce7f3","#fbcfe8","#f9a8d4","#f472b6","#ec4899","#db2777","#be185d","#9d174d","#831843"]},
+  {name:"purple",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#faf5ff","#f3e8ff","#e9d5ff","#d8b4fe","#c084fc","#a855f7","#9333ea","#7e22ce","#6b21a8","#581c87"]},
+  {name:"deep-purple",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#ede7f6","#d1c4e9","#b39ddb","#9575cd","#7e57c2","#673ab7","#5e35b1","#512da8","#4527a0","#311b92"]},
+  {name:"indigo",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#eef2ff","#e0e7ff","#c7d2fe","#a5b4fc","#818cf8","#6366f1","#4f46e5","#4338ca","#3730a3","#312e81"]},
+  {name:"blue",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#eff6ff","#dbeafe","#bfdbfe","#93c5fd","#60a5fa","#3b82f6","#2563eb","#1d4ed8","#1e40af","#1e3a8a"]},
+  {name:"light-blue",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f0f9ff","#e0f2fe","#bae6fd","#7dd3fc","#38bdf8","#0ea5e9","#0284c7","#0369a1","#075985","#0c4a6e"]},
+  {name:"cyan",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#ecfeff","#cffafe","#a5f3fc","#67e8f9","#22d3ee","#06b6d4","#0891b2","#0e7490","#155e75","#164e63"]},
+  {name:"teal",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f0fdfa","#ccfbf1","#99f6e4","#5eead4","#2dd4bf","#14b8a6","#0d9488","#0f766e","#115e59","#134e4a"]},
+  {name:"green",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f0fdf4","#dcfce7","#bbf7d0","#86efac","#4ade80","#22c55e","#16a34a","#15803d","#166534","#14532d"]},
+  {name:"light-green",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f1f8e9","#dcedc8","#c5e1a5","#aed581","#8bc34a","#689f38","#558b2f","#33691e","#1b5e20","#003300"]},
+  {name:"lime",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f7fee7","#ecfccb","#d9f99d","#bef264","#a3e635","#84cc16","#65a30d","#4d7c0f","#3f6212","#365314"]},
+  {name:"yellow",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#fefce8","#fef9c3","#fef08a","#fde047","#facc15","#eab308","#ca8a04","#a16207","#854d0e","#713f12"]},
+  {name:"amber",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#fffbeb","#fef3c7","#fde68a","#fcd34d","#fbbf24","#f59e0b","#d97706","#b45309","#92400e","#78350f"]},
+  {name:"orange",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#fff7ed","#ffedd5","#fed7aa","#fdba74","#fb923c","#f97316","#ea580c","#c2410c","#9a3412","#7c2d12"]},
+  {name:"deep-orange",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#fbe9e7","#ffccbc","#ffab91","#ff8a65","#ff7043","#ff5722","#f4511e","#e64a19","#d84315","#bf360c"]},
+  {name:"brown",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#efebe9","#d7ccc8","#bcaaa4","#a1887f","#8d6e63","#795548","#6d4c41","#5d4037","#4e342e","#3e2723"]},
+  {name:"gray",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f9fafb","#f3f4f6","#e5e7eb","#d1d5db","#9ca3af","#6b7280","#4b5563","#374151","#1f2937","#111827"]},
+  {name:"blue-gray",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f8fafc","#f1f5f9","#e2e8f0","#cbd5e1","#94a3b8","#64748b","#475569","#334155","#1e293b","#0f172a"]},
+  {name:"slate",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f8fafc","#f1f5f9","#e2e8f0","#cbd5e1","#94a3b8","#64748b","#475569","#334155","#1e293b","#0f172a"]},
+  {name:"cool-gray",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#f9fafb","#f3f4f6","#e5e7eb","#d1d5db","#9ca3af","#6b7280","#4b5563","#374151","#1f2937","#111827"]},
+  {name:"zinc",shades:["50","100","200","300","400","500","600","700","800","900"],vals:["#fafafa","#f4f4f5","#e4e4e7","#d4d4d8","#a1a1aa","#71717a","#52525b","#3f3f46","#27272a","#18181b"]}
+];
+
+const semanticColors = [
+  {name:"primary",hex:"var(--primary)"},{name:"secondary",hex:"var(--secondary)"},
+  {name:"accent",hex:"var(--accent)"},{name:"success",hex:"#22c55e"},
+  {name:"warning",hex:"#f59e0b"},{name:"error",hex:"#ef4444"},{name:"info",hex:"#3b82f6"}
+];
+
+// ===== COMPONENT DATA =====
+const components = [
+  {name:"Button",code:'<button class="btn btn-primary">Button</button>',demo:"btn btn-primary"},
+  {name:"Button Outline",code:'<button class="btn btn-outline">Outline</button>',demo:"btn btn-outline"},
+  {name:"Button Ghost",code:'<button class="btn btn-ghost">Ghost</button>',demo:"btn btn-ghost"},
+  {name:"Button Glass",code:'<button class="btn btn-glass">Glass</button>',demo:"btn btn-glass"},
+  {name:"Button Soft",code:'<button class="btn btn-soft">Soft</button>',demo:"btn btn-soft"},
+  {name:"Button Gradient",code:'<button class="btn btn-gradient">Gradient</button>',demo:"btn btn-gradient"},
+  {name:"Button Pill",code:'<button class="btn btn-primary btn-pill">Pill</button>',demo:"btn btn-primary btn-pill"},
+  {name:"Button Rounded",code:'<button class="btn btn-primary btn-rounded">Rounded</button>',demo:"btn btn-primary btn-rounded"},
+  {name:"Button sm",code:'<button class="btn btn-primary btn-sm">Small</button>',demo:"btn btn-primary btn-sm"},
+  {name:"Button lg",code:'<button class="btn btn-primary btn-lg">Large</button>',demo:"btn btn-primary btn-lg"},
+  {name:"Card",code:'<div class="card card-hover p-4">...</div>',demo:"card card-hover p-4",html:"Card Content"},
+  {name:"Card Glass",code:'<div class="card card-glass p-4">...</div>',demo:"card card-glass p-4",html:"Glass Card"},
+  {name:"Card Gradient",code:'<div class="card card-gradient p-4 text-white">...</div>',demo:"card card-gradient p-4 text-white",html:"Gradient Card"},
+  {name:"Card Border",code:'<div class="card card-border p-4">...</div>',demo:"card card-border p-4",html:"Bordered"},
+  {name:"Card Elevated",code:'<div class="card card-elevate p-4">...</div>',demo:"card card-elevate p-4",html:"Elevate"},
+  {name:"Badge",code:'<span class="badge badge-primary">New</span>',demo:"badge badge-primary"},
+  {name:"Badge Outline",code:'<span class="badge badge-outline">Tag</span>',demo:"badge badge-outline"},
+  {name:"Badge Pill",code:'<span class="badge badge-pill badge-primary">Pill</span>',demo:"badge badge-pill badge-primary"},
+  {name:"Badge Dot",code:'<span class="badge badge-dot">•</span>',demo:"badge badge-dot"},
+  {name:"Tag",code:'<span class="tag">Tag</span>',demo:"tag"},
+  {name:"Alert",code:'<div class="alert alert-primary">Info</div>',demo:"alert alert-primary"},
+  {name:"Alert Success",code:'<div class="alert alert-success">✓ Done</div>',demo:"alert alert-success"},
+  {name:"Alert Error",code:'<div class="alert alert-error">✗ Error</div>',demo:"alert alert-error"},
+  {name:"Alert Warning",code:'<div class="alert alert-warning">⚠ Warning</div>',demo:"alert alert-warning"},
+  {name:"Input",code:'<input class="input" placeholder="Text...">',demo:"input",html:"<input class='input' placeholder='Input...'>"},
+  {name:"Input Error",code:'<input class="input input-error">',demo:"input input-error",html:"<input class='input input-error' placeholder='Error'>"},
+  {name:"Input sm",code:'<input class="input input-sm">',demo:"input input-sm",html:"<input class='input input-sm' placeholder='Small'>"},
+  {name:"Input lg",code:'<input class="input input-lg">',demo:"input input-lg",html:"<input class='input input-lg' placeholder='Large'>"},
+  {name:"Select",code:'<select class="select"><option>1</option></select>',demo:"select",html:"<select class='select'><option>Option 1</option><option>Option 2</option></select>"},
+  {name:"Checkbox",code:'<input type="checkbox" class="checkbox">',demo:"checkbox",html:"<label class='flex items-center gap-2'><input type='checkbox' class='checkbox' checked> Checked</label>"},
+  {name:"Switch",code:'<input type="checkbox" class="switch">',demo:"switch",html:"<label class='flex items-center gap-2'><input type='checkbox' class='switch' checked> Toggle</label>"},
+   {name:"Radio",code:'<input type="radio" class="radio">',demo:"radio",html:"<label class='flex items-center gap-2'><input type='radio' class='radio' name='r' checked> Radio</label>"},
+   {name:"Textarea",code:'<textarea class="textarea" rows="2"></textarea>',demo:"textarea",html:"<textarea class='textarea' placeholder='Textarea' rows='2' style='width:200px;'></textarea>"},
+   {name:"Textarea sm",code:'<textarea class="textarea textarea-sm" rows="2"></textarea>',demo:"textarea textarea-sm",html:"<textarea class='textarea textarea-sm' placeholder='Small' rows='2' style='width:200px;'></textarea>"},
+   {name:"Textarea Error",code:'<textarea class="textarea textarea-error" rows="2"></textarea>',demo:"textarea textarea-error",html:"<textarea class='textarea textarea-error' placeholder='Error state' rows='2' style='width:200px;'></textarea>"},
+   {name:"Textarea Glass",code:'<textarea class="textarea textarea-glass" rows="2"></textarea>',demo:"textarea textarea-glass",html:"<textarea class='textarea textarea-glass' placeholder='Glass' rows='2' style='width:200px;'></textarea>"},
+  {name:"Avatar",code:'<div class="avatar bg-primary text-white">A</div>',demo:"avatar bg-primary text-white"},
+  {name:"Avatar sm",code:'<div class="avatar avatar-sm bg-secondary">A</div>',demo:"avatar avatar-sm bg-secondary"},
+  {name:"Avatar lg",code:'<div class="avatar avatar-lg bg-accent text-white">A</div>',demo:"avatar avatar-lg bg-accent text-white"},
+  {name:"Progress",code:'<div class="progress"><div class="progress-bar" style="width:60%"></div></div>',demo:"progress",html:"<div class='progress w-full'><div class='progress-bar bg-primary' style='width:60%'></div></div>"},
+  {name:"Skeleton",code:'<div class="skeleton h-4 w-48"></div>',demo:"skeleton h-4 w-48"},
+  {name:"Skeleton Avatar",code:'<div class="skeleton skeleton-avatar"></div>',demo:"skeleton skeleton-avatar"},
+  {name:"Toast",code:'<div class="toast">Message</div>',demo:"toast"},
+  {name:"Tooltip",code:'<div class="tooltip tooltip-top" data-tip="Hello">Hover</div>',demo:"tooltip tooltip-top",html:"<div class='tooltip tooltip-top' data-tip='Tooltip text'>Hover me</div>"},
+  {name:"Modal",code:'<div class="modal"><div class="modal-content"><p>Content</p></div></div>',demo:"modal modal-open",html:"<div class='card p-4 text-sm'>Modal uses checkbox toggle</div>"},
+  {name:"Tabs",code:'<div class="tabs"><a class="tab tab-active">Tab</a><a class="tab">Tab</a></div>',demo:"tabs",html:"<div class='tabs'><a class='tab tab-active' href='#'>Active</a><a class='tab' href='#'>Tab</a><a class='tab' href='#'>Tab</a></div>"},
+  {name:"Badge Dot",code:'<span class="badge badge-dot badge-primary"></span>',demo:"badge badge-dot badge-primary"},
+  {name:"Spinner",code:'<div class="spinner"></div>',demo:"spinner spinner-primary"},
+  {name:"Spinner lg",code:'<div class="spinner spinner-lg spinner-secondary"></div>',demo:"spinner spinner-lg spinner-secondary"},
+  {name:"Divider",code:'<hr class="divider">',demo:"divider"},
+  {name:"Breadcrumb",code:'<nav class="breadcrumb"><a>Home</a><a>Page</a></nav>',demo:"breadcrumb",html:"<nav class='breadcrumb'><a href='#'>Home</a><a href='#'>Category</a><span>Current</span></nav>"},
+  {name:"Kbd",code:'<kbd class="kbd">⌘K</kbd>',demo:"kbd"},
+  {name:"Badge Success",code:'<span class="badge badge-success">✓</span>',demo:"badge badge-success"},
+  {name:"Loading Ring",code:'<div class="loading-ring"></div>',demo:"loading-ring"},
+  {name:"Radial Progress",code:'<div class="radial-progress" style="--value:75">75%</div>',demo:"radial-progress",html:"<div class='radial-progress text-primary' style='--value:75'>75%</div>"},
+  {name:"Rating",code:'<div class="rating"><span class="rating-star filled">★</span></div>',demo:"rating",html:"<div class='rating'><span class='rating-star filled'>★</span><span class='rating-star filled'>★</span><span class='rating-star filled'>★</span><span class='rating-star'>★</span><span class='rating-star'>★</span></div>"},
+  {name:"Rating Grad",code:'<div class="rating rating-lg rating-gradient">...</div>',demo:"rating rating-lg rating-gradient",html:"<div class='rating rating-lg rating-gradient'><span class='rating-star filled'>★</span><span class='rating-star filled'>★</span><span class='rating-star filled'>★</span><span class='rating-star filled'>★</span><span class='rating-star'>★</span></div>"},
+  {name:"Rating Interactive",code:'<div class="rating rating-interactive">...</div>',demo:"rating rating-interactive",html:"<div class='rating rating-interactive'><span class='rating-star filled'>★</span><span class='rating-star filled'>★</span><span class='rating-star'>★</span><span class='rating-star'>★</span><span class='rating-star'>★</span></div>"},
+  {name:"Rating Animated",code:'<div class="rating rating-xl"><span class="rating-star filled animated">★</span></div>',demo:"rating rating-xl",html:"<div class='rating rating-xl'><span class='rating-star filled animated'>★</span><span class='rating-star filled animated'>★</span><span class='rating-star filled animated'>★</span><span class='rating-star animated'>★</span><span class='rating-star animated'>★</span></div>"},
+  {name:"Icon Circle",code:'<div class="icon-circle icon-primary"><svg>...</svg></div>',demo:"icon-circle icon-primary",html:"<div class='icon-circle icon-primary' style='padding:0;'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' style='width:1.25rem;height:1.25rem;'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg></div>"},
+  {name:"Icon w/ Badge",code:'<div class="icon-circle icon-primary icon-ring">...</div>',demo:"icon-circle icon-primary icon-ring",html:"<div class='icon-circle icon-primary icon-ring' style='padding:0;'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' style='width:1.25rem;height:1.25rem;'><path d='M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9'/><path d='M13.73 21a2 2 0 01-3.46 0'/></svg></div>"},
+  {name:"Icon w/ Text",code:'<div class="icon-text"><span class="icon-square icon-success"><svg>...</svg></span><span>Label</span></div>',demo:"icon-text",html:"<div class='icon-text'><span class='icon-square icon-success' style='padding:0;'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' style='width:1.25rem;height:1.25rem;'><polyline points='9 11 12 14 22 4'/><path d='M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11'/></svg></span><span class='text-sm'>Saved</span></div>"},
+  {name:"Stats",code:'<div class="stat"><div class="stat-value">$1,234</div></div>',demo:"stat",html:"<div class='stat p-3 border rounded-lg text-center'><div class='stat-value text-2xl font-bold text-primary'>1,234</div><div class='stat-label text-sm text-muted'>Downloads</div></div>"},
+  {name:"Swap",code:'<label class="swap swap-rotate">...</label>',demo:"swap swap-rotate",html:"<label class='swap swap-rotate text-2xl'><input type='checkbox'><span class='swap-on'>😎</span><span class='swap-off'>😴</span></label>"},
+  {name:"Countdown",code:'<div class="countdown"><div class="countdown-value">42</div></div>',demo:"countdown",html:"<div class='countdown'><div class='countdown-value text-primary font-bold text-3xl'>42</div><div class='countdown-label text-xs'>days</div></div>"},
+  {name:"Join",code:'<div class="join"><button>Btn</button><button>Btn</button></div>',demo:"join",html:"<div class='join'><button class='btn btn-primary btn-sm'>Left</button><button class='btn btn-primary btn-sm'>Center</button><button class='btn btn-primary btn-sm'>Right</button></div>"},
+  {name:"Navbar",code:'<nav class="navbar">...</nav>',demo:"navbar",html:"<nav class='navbar p-2'><div class='navbar-brand'>Brand</div><div class='navbar-nav'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a></div></nav>"},
+  {name:"Navbar Glass",code:'<nav class="navbar navbar-glass">...</nav>',demo:"navbar navbar-glass",html:"<nav class='navbar navbar-glass p-2'><div class='navbar-brand'>Glass</div><div class='navbar-nav'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a></div></nav>"},
+  {name:"Navbar Gradient",code:'<nav class="navbar navbar-gradient">...</nav>',demo:"navbar navbar-gradient",html:"<nav class='navbar navbar-gradient p-2'><div class='navbar-brand'>Gradient</div><div class='navbar-nav'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a></div></nav>"},
+  {name:"Navbar Animated Border",code:'<nav class="navbar navbar-border-animated">...</nav>',demo:"navbar navbar-border-animated",html:"<nav class='navbar navbar-border-animated p-2' style='--navbar-radius:0.5rem'><div class='navbar-brand'>Border</div><div class='navbar-nav'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a></div></nav>"},
+  {name:"Navbar Dark Glass",code:'<nav class="navbar navbar-dark-glass">...</nav>',demo:"navbar navbar-dark-glass",html:"<nav class='navbar navbar-dark-glass p-2'><div class='navbar-brand'>Dark</div><div class='navbar-nav'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a></div></nav>"},
+  {name:"Navbar Centered",code:'<nav class="navbar navbar-centered">...</nav>',demo:"navbar navbar-centered",html:"<nav class='navbar navbar-centered p-2'><div class='navbar-centered-inner'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a><a class='navbar-link'>Contact</a></div></nav>"},
+  {name:"Navbar Highlight",code:'<nav class="navbar navbar-highlight">...</nav>',demo:"navbar navbar-highlight",html:"<nav class='navbar navbar-highlight p-2'><div class='navbar-brand'>Hi</div><div class='navbar-nav'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a></div></nav>"},
+  {name:"Navbar Floating",code:'<nav class="navbar navbar-floating">...</nav>',demo:"navbar navbar-floating",html:"<nav class='navbar navbar-floating p-2'><div class='navbar-brand'>Float</div><div class='navbar-nav'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a></div></nav>"},
+  {name:"Navbar Landing",code:'<nav class="navbar-landing">...</nav>',demo:"navbar-landing",html:"<nav class='navbar-landing'><a class='navbar-link active'>Home</a><a class='navbar-link'>About</a><a class='navbar-link'>Contact</a></nav>"},
+  {name:"Mask Circle",code:'<div class="mask-circle"><img src="..."></div>',demo:"mask-circle bg-primary text-white p-4",html:"<div class='mask-circle bg-primary text-white w-16 h-16 flex items-center justify-center font-bold'>M</div>"},
+   {name:"3D Flip Card",code:'<div class="flip-card"><div class="flip-card-inner">...</div></div>',demo:"flip-card",html:"<div class='flip-card' style='width:160px;height:100px;'><div class='flip-card-inner'><div class='flip-card-front bg-primary text-white flex items-center justify-center rounded-lg font-bold'>Front</div><div class='flip-card-back bg-secondary text-white flex items-center justify-center rounded-lg font-bold'>Back</div></div></div>"},
+   {name:"3D Tilt Mouse",code:'<div class="card-3d-tilt" style="--tilt-x:0;--tilt-y:0">...</div>',demo:"card-3d-tilt",html:"<div class='card-3d-tilt bg-primary text-white p-6 rounded-xl font-bold text-center' style='width:160px;cursor:pointer;'>Hover + move mouse</div>"},
+  {name:"Parallax",code:'<div class="parallax">...</div>',demo:"parallax parallax-mid rounded-lg text-white",html:"<div class='parallax parallax-mid bg-primary p-8 rounded-lg text-center'><p class='font-bold text-xl'>Parallax Effect</p><p class='text-sm opacity-75'>Scroll to see</p></div>"},
+   {name:"Glass Card",code:'<div class="glass p-6">Glass</div>',demo:"glass p-6 rounded-xl",html:"<div class='glass p-6 rounded-xl text-center' style='background:linear-gradient(135deg,rgba(255,255,255,0.1),rgba(255,255,255,0.05));backdrop-filter:blur(20px)'><p class='font-bold'>Glassmorphism</p><p class='text-xs text-muted'>Frosted glass</p></div>"},
+   {name:"Liquid Glass",code:'<div class="glass-primary p-4 rounded-xl">Glass</div>',demo:"glass-primary p-4 rounded-xl",html:"<div class='glass-primary p-4 rounded-xl text-center'><p class='font-bold'>Primary Glass</p><p class='text-xs'>.glass-primary</p></div>"},
+   {name:"Glass Morph",code:'<div class="glass-morph p-4 rounded-2xl">Morph</div>',demo:"glass-morph p-4 rounded-2xl",html:"<div class='glass-morph p-4 rounded-2xl text-center'><p class='font-bold'>Glass Morph</p></div>"},
+   {name:"Glass Frost",code:'<div class="glass-frost p-4 rounded-2xl">Frost</div>',demo:"glass-frost p-4 rounded-2xl",html:"<div class='glass-frost p-4 rounded-2xl text-center'><p class='font-bold'>Glass Frost</p></div>"},
+   {name:"Glass Crystal",code:'<div class="glass-crystal p-4 rounded-xl">Crystal</div>',demo:"glass-crystal p-4 rounded-xl",html:"<div class='glass-crystal p-4 rounded-xl text-center'><p class='font-bold'>Glass Crystal</p></div>"},
+   {name:"Glass Button",code:'<button class="glass-btn">Glass</button>',demo:"glass-btn",html:"<button class='glass-btn'>Glass Button</button>"},
+   {name:"Glass Card",code:'<div class="glass-card p-4">Glass</div>',demo:"glass-card",html:"<div class='glass-card text-center'><p class='font-bold'>Glass Card</p></div>"},
+   {name:"Sidebar Default",code:'<div class="sidebar">...</div>',demo:"sidebar",html:"<div class='card p-4' style='position:relative;overflow:hidden;'><p class='font-bold text-sm'>Sidebar demo</p><p class='text-xs'>Uses fixed positioning</p></div>"},
+   {name:"Sidebar Mini",code:'<div class="sidebar sidebar-mini">...</div>',demo:"sidebar sidebar-mini",html:"<div class='card p-4'><p class='font-bold text-sm'>Mini sidebar &mdash; 4rem wide</p></div>"},
+   {name:"Sidebar Glass",code:'<div class="sidebar sidebar-glass">...</div>',demo:"sidebar sidebar-glass",html:"<div class='card p-4'><p class='font-bold text-sm'>Glass sidebar</p><p class='text-xs'>Frosted backdrop</p></div>"},
+   {name:"Sidebar Dark",code:'<div class="sidebar sidebar-dark">...</div>',demo:"sidebar sidebar-dark",html:"<div class='card p-4' style='background:#111;color:rgba(255,255,255,0.8);'><p class='font-bold text-sm'>Dark sidebar</p></div>"},
+  {name:"Neumorphic",code:'<div class="neu p-6">Neu</div>',demo:"neu p-6 rounded-xl",html:"<div class='neu p-6 rounded-xl text-center'><p class='font-bold'>Neumorphism</p><p class='text-xs text-muted'>Soft UI</p></div>"},
+  {name:"Blob",code:'<div class="blob">Blob</div>',demo:"blob bg-primary text-white p-8",html:"<div class='blob bg-primary text-white w-32 h-32 flex items-center justify-center font-bold'>BLOB</div>"},
+  {name:"Animated Border",code:'<div class="border-animated p-6">Border</div>',demo:"border-animated p-4 rounded-xl",html:"<div class='border-animated p-4 rounded-xl text-center font-bold' style='max-width:200px'>✨ Animated</div>"},
+  {name:"Marquee",code:'<div class="marquee">Scrolling text</div>',demo:"marquee",html:"<div class='marquee text-sm font-bold text-primary'>✨ super.css — 108K+ utility classes, zero JS, zero build! ✨</div>"},
+];
+
+// ===== QUICK UTILITIES =====
+const utilGroups = [
+  {name:"Display",items:["block","inline-block","inline","flex","inline-flex","grid","inline-grid","table","hidden","flow-root","contents","list-item"]},
+  {name:"Flexbox",items:["flex-row","flex-col","flex-wrap","flex-nowrap","flex-1","flex-auto","flex-initial","flex-none","justify-start","justify-end","justify-center","justify-between","justify-around","justify-evenly","items-start","items-end","items-center","items-baseline","items-stretch","content-start","content-center","content-end","content-between","content-around","gap-0","gap-1","gap-2","gap-4","gap-8"]},
+  {name:"Grid",items:["grid-cols-1","grid-cols-2","grid-cols-3","grid-cols-4","grid-cols-6","grid-cols-12","grid-rows-1","grid-rows-2","grid-rows-3","col-span-1","col-span-2","col-span-3","col-span-full","row-span-1","row-span-2","row-span-full"]},
+  {name:"Position",items:["static","fixed","absolute","relative","sticky","top-0","right-0","bottom-0","left-0","inset-0","z-0","z-10","z-20","z-30","z-40","z-50","z-auto"]},
+  {name:"Spacing",items:["p-0","p-1","p-2","p-3","p-4","p-6","p-8","p-12","p-16","p-24","px-4","py-4","m-0","m-2","m-4","m-8","mt-4","mb-4","ml-4","mr-4","mx-auto","-mt-4","-mb-4"]},
+  {name:"Sizing",items:["w-full","w-screen","w-auto","w-1/2","w-1/3","w-2/3","w-1/4","w-3/4","h-full","h-screen","h-auto","max-w-full","max-w-screen-lg","min-h-screen","max-w-lg","max-w-xl","max-w-2xl"]},
+  {name:"Typography",items:["text-xs","text-sm","text-base","text-lg","text-xl","text-2xl","text-3xl","text-4xl","text-5xl","text-6xl","font-thin","font-light","font-normal","font-medium","font-semibold","font-bold","font-900","text-left","text-center","text-right","text-justify","uppercase","lowercase","capitalize","truncate","leading-none","leading-tight","leading-normal","leading-relaxed","tracking-tight","tracking-wide"]},
+  {name:"Background",items:["bg-primary","bg-secondary","bg-accent","bg-success","bg-warning","bg-error","bg-info","bg-red-500","bg-blue-500","bg-green-500","bg-transparent","bg-white","bg-black","bg-gradient","bg-gradient-primary"]},
+  {name:"Text Color",items:["text-primary","text-secondary","text-accent","text-white","text-black","text-muted","text-success","text-warning","text-error","text-info","text-red-500","text-blue-500"]},
+  {name:"Borders",items:["border","border-0","border-2","border-4","border-primary","border-secondary","border-red-500","rounded","rounded-sm","rounded-lg","rounded-xl","rounded-2xl","rounded-full","rounded-none"]},
+  {name:"Effects",items:["shadow-sm","shadow","shadow-md","shadow-lg","shadow-xl","shadow-2xl","shadow-inner","shadow-none","opacity-0","opacity-25","opacity-50","opacity-75","opacity-100","blur-sm","blur-md","blur-lg"]},
+   {name:"Animation",items:["animate-fade-in","animate-slide-up","animate-slide-down","animate-scale-up","animate-spin","animate-pulse","animate-bounce","animate-shake","animate-wiggle","animate-flip","animate-float-3d","animate-gradient","animate-marquee","animate-rainbow-shift"]},
+   {name:"VFX Hover",items:["vfx-glow-hover","vfx-border-glow","vfx-scale-glow","vfx-lift","vfx-shimmer","vfx-color-shift","vfx-rotate-hover","vfx-skew-hover","vfx-bright-hover","vfx-saturate-hover","vfx-gray-hover","vfx-hue-hover","vfx-drop-shadow-hover","vfx-outline-hover","vfx-blend-hover","vfx-ripple"]},
+   {name:"Rating / Stars",items:["rating","rating-star filled","rating-sm","rating-lg","rating-xl","rating-2xl","rating-gradient","rating-interactive","rating-star half","rating-star outline","rating-star animated"]},
+   {name:"Icons",items:["icon-circle icon-primary","icon-circle icon-secondary","icon-circle icon-success","icon-circle icon-warning","icon-circle icon-error","icon-circle icon-info","icon-circle-sm","icon-circle-lg","icon-circle-xl","icon-square","icon-glow","icon-glow-lg","icon-ring","icon-ring-dot","icon-ring-count","icon-text"]},
+   {name:"Sidebar",items:["sidebar","sidebar-mini","sidebar-glass","sidebar-dark","sidebar-float","sidebar-right","sidebar-item active","sidebar-header","sidebar-footer","sidebar-group","sidebar-divider","sidebar-badge"]},
+   {name:"Liquid Glass",items:["glass-primary","glass-secondary","glass-accent","glass-success","glass-info","glass-morph","glass-frost","glass-crystal","glass-pearl","glass-ice","glass-btn","glass-card","glass-input","glass-hover-primary","glass-grad-primary","glass-shadow-10","glass-op10-blur16"]},
+  {name:"State Variants",items:["hover:bg-primary","hover:text-white","hover:scale-105","hover:shadow-lg","hover:opacity-80","hover:underline","focus:ring-2","focus:border-primary","focus:outline-none","active:scale-95","group-hover:opacity-100","disabled:opacity-50"]},
+  {name:"Responsive",items:["sm:flex","md:flex-row","lg:grid-cols-3","xl:grid-cols-4","2xl:grid-cols-6","sm:text-lg","md:text-xl","lg:p-8","md:flex-row","lg:w-1/2","md:hidden","lg:block"]},
+];
+
+// ===== INIT =====
+document.addEventListener("DOMContentLoaded", function() {
+  initThemes();
+  initTabs();
+  initPlayground();
+  initColors();
+  initComponents();
+  initUtils();
+});
+
+function initThemes() {
+  const container = document.getElementById("theme-buttons");
+  themes.forEach(t => {
+    const btn = document.createElement("button");
+    btn.className = "pg-theme-btn";
+    btn.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    btn.onclick = () => setTheme(t, btn);
+    if ((t === "light" && !document.documentElement.getAttribute("data-theme")) ||
+        document.documentElement.getAttribute("data-theme") === t) {
+      btn.classList.add("active");
+    }
+    container.appendChild(btn);
+  });
+}
+
+function setTheme(t, btn) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("#theme-buttons .pg-theme-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  // Re-apply playground classes
+  applyClasses();
+}
+
+function initTabs() {
+  document.querySelectorAll(".pg-tab").forEach(tab => {
+    tab.addEventListener("click", function() {
+      document.querySelectorAll(".pg-tab").forEach(t => t.classList.remove("active"));
+      this.classList.add("active");
+      const tabName = this.dataset.tab;
+      document.querySelectorAll("[id^=tab-]").forEach(el => el.classList.add("pg-hidden"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.remove("pg-hidden");
+    });
+  });
+}
+
+function initPlayground() {
+  const input = document.getElementById("class-input");
+  input.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); applyClasses(); }
+  });
+  applyClasses();
+}
+
+function applyClasses() {
+  const input = document.getElementById("class-input").value;
+  const tag = document.getElementById("element-select").value;
+  const content = document.getElementById("preview-content");
+  const outer = document.getElementById("playground-preview");
+  
+  // Create new element
+  const parent = document.createElement("div");
+  parent.innerHTML = `<${tag} id="preview-content-reborn" class="${input}">Hello, super.css!</${tag}>`;
+  const newEl = parent.firstElementChild;
+  
+  // Remove old content
+  const old = document.getElementById("preview-content") || document.getElementById("preview-content-reborn");
+  if (old) old.remove();
+  
+  newEl.id = "preview-content-reborn";
+  newEl.textContent = tag === "button" ? "Button" : tag === "h1" ? "Heading" : tag === "p" ? "Paragraph with text content using super.css classes!" : "Hello, super.css!";
+  outer.appendChild(newEl);
+  
+  // Update code display
+  updateCode(tag, input);
+}
+
+function resetPreview() {
+  document.getElementById("class-input").value = "bg-primary text-white p-4 rounded-xl shadow-lg";
+  applyClasses();
+}
+
+function updateCode(tag, classes) {
+  const code = `<${tag} class="${classes}">${tag === 'button' ? 'Button' : tag === 'h1' ? 'Heading' : tag === 'p' ? 'Paragraph content' : 'Hello, super.css!'}</${tag}>`;
+  document.getElementById("generated-code").textContent = code;
+}
+
+function copyCode() {
+  const code = document.getElementById("generated-code").textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const btn = document.querySelector(".pg-copy-btn");
+    btn.textContent = "✅ Copied!";
+    setTimeout(() => { btn.textContent = "📋 Copy"; }, 1500);
+  });
+}
+
+function resizePreview(size) {
+  document.getElementById("preview-frame").style.maxWidth = size === "auto" ? "none" : size;
+}
+
+function initColors() {
+  const grid = document.getElementById("color-grid");
+  
+  // Semantic colors
+  semanticColors.forEach(c => {
+    const swatch = document.createElement("div");
+    swatch.className = "pg-color-swatch";
+    swatch.title = `class="bg-${c.name}"`;
+    swatch.innerHTML = `<div class="pg-color-dot" style="background:${c.hex}"></div><div><div class="pg-color-name">${c.name}</div><div class="pg-color-class">bg-${c.name}</div></div>`;
+    swatch.onclick = () => { document.getElementById("class-input").value = `bg-${c.name} text-white p-4 rounded-xl`; applyClasses(); switchTab("playground"); };
+    grid.appendChild(swatch);
+  });
+  
+  // Palette colors (show 500 shade)
+  palette.forEach(c => {
+    const swatch = document.createElement("div");
+    swatch.className = "pg-color-swatch";
+    swatch.title = `class="bg-${c.name}-500"`;
+    swatch.innerHTML = `<div class="pg-color-dot" style="background:${c.vals[5]}"></div><div><div class="pg-color-name">${c.name}</div><div class="pg-color-class">bg-${c.name}-*</div></div>`;
+    swatch.onclick = () => { document.getElementById("class-input").value = `bg-${c.name}-500 text-white p-4 rounded-xl`; applyClasses(); switchTab("playground"); };
+    grid.appendChild(swatch);
+  });
+  
+  // Shade variants for first few colors
+  palette.slice(0, 3).forEach(c => {
+    c.shades.forEach((s, i) => {
+      const swatch = document.createElement("div");
+      swatch.className = "pg-color-swatch";
+      swatch.style.fontSize = "0.65rem";
+      swatch.innerHTML = `<div class="pg-color-dot" style="background:${c.vals[i]}"></div><div class="pg-color-class">${c.name}-${s}</div>`;
+      swatch.onclick = () => { document.getElementById("class-input").value = `bg-${c.name}-${s} p-2 rounded`; applyClasses(); switchTab("playground"); };
+      grid.appendChild(swatch);
+    });
+  });
+}
+
+function filterColors() {
+  const q = document.getElementById("color-search").value.toLowerCase();
+  document.querySelectorAll(".pg-color-swatch").forEach(el => {
+    el.style.display = el.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+
+function initComponents() {
+  const grid = document.getElementById("component-grid");
+  components.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "pg-comp-card";
+    card.innerHTML = `<div class="pg-comp-title">${c.name}</div><div class="mb-2">${c.html || `<div class="${c.demo}">${c.html || c.name}</div>`}</div><div class="pg-comp-code">${c.code}</div>`;
+    card.querySelector(".pg-comp-title").onclick = () => { document.getElementById("class-input").value = c.demo; applyClasses(); switchTab("playground"); };
+    card.querySelector(".pg-comp-title").style.cursor = "pointer";
+    grid.appendChild(card);
+  });
+}
+
+function filterComponents() {
+  const q = document.getElementById("comp-search").value.toLowerCase();
+  document.querySelectorAll(".pg-comp-card").forEach(el => {
+    el.style.display = el.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+
+function initUtils() {
+  const container = document.getElementById("util-groups");
+  utilGroups.forEach(g => {
+    const groupEl = document.createElement("div");
+    groupEl.className = "mb-3";
+    groupEl.innerHTML = `<div class="text-xs font-bold text-muted mb-1">${g.name}</div><div class="pg-quick-utilities util-group" data-group="${g.name}"></div>`;
+    const inner = groupEl.querySelector(".util-group");
+    g.items.forEach(item => {
+      const btn = document.createElement("button");
+      btn.className = "pg-util-btn";
+      btn.textContent = `.${item}`;
+      btn.onclick = () => {
+        const existing = document.getElementById("class-input").value;
+        document.getElementById("class-input").value = existing ? existing + " " + item : item;
+        applyClasses();
+      };
+      inner.appendChild(btn);
+    });
+    container.appendChild(groupEl);
+  });
+}
+
+function filterUtils() {
+  const q = document.getElementById("util-search").value.toLowerCase();
+  document.querySelectorAll(".util-group").forEach(group => {
+    let hasVisible = false;
+    group.querySelectorAll(".pg-util-btn").forEach(btn => {
+      const match = btn.textContent.toLowerCase().includes(q);
+      btn.style.display = match ? "" : "none";
+      if (match) hasVisible = true;
+    });
+    group.parentElement.style.display = hasVisible ? "" : "none";
+  });
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".pg-tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll("[id^=tab-]").forEach(el => el.classList.add("pg-hidden"));
+  document.querySelector(`.pg-tab[data-tab="${name}"]`).classList.add("active");
+  document.getElementById("tab-" + name).classList.remove("pg-hidden");
+}
+</script>
+
+</body>
+</html>

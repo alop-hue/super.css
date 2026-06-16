@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lofi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-highlight">
+  <div class="navbar-brand text-gradient-primary font-900">super.docs</div>
+  <div class="navbar-nav">
+    <a class="navbar-link active">Docs</a>
+    <a class="navbar-link">Components</a>
+    <a class="navbar-link">Themes</a>
+    <a class="navbar-link">Examples</a>
+  </div>
+  <input class="input input-sm" placeholder="Search docs..." style="width:200px;">
+</nav>
+
+<div class="flex" style="min-height:calc(100vh - 56px);">
+  <div style="width:280px;flex-shrink:0;" class="border-right p-4">
+    <nav class="flex flex-col gap-1">
+      <div class="menu">
+        <div class="menu-title">Getting Started</div>
+        <a class="menu-item active">Introduction</a>
+        <a class="menu-item">Installation</a>
+        <a class="menu-item">Quick Start</a>
+        <a class="menu-item">CLI Tool</a>
+        <hr class="menu-divider">
+        <div class="menu-title">Core Concepts</div>
+        <a class="menu-item">Utility Classes</a>
+        <a class="menu-item">Components</a>
+        <a class="menu-item">Themes</a>
+        <a class="menu-item">Responsive</a>
+        <a class="menu-item">RTL Support</a>
+        <hr class="menu-divider">
+        <div class="menu-title">Components</div>
+        <a class="menu-item">Navbar</a>
+        <a class="menu-item">Card</a>
+        <a class="menu-item">Buttons</a>
+        <a class="menu-item">Forms</a>
+        <a class="menu-item">Modal</a>
+        <a class="menu-item">Accordion</a>
+        <hr class="menu-divider">
+        <div class="menu-title">Effects</div>
+        <a class="menu-item">3D & Flip</a>
+        <a class="menu-item">Animations</a>
+        <a class="menu-item">VFX Hover</a>
+        <a class="menu-item">Gradients</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="flex-1 p-8 docs-box">
+
+    <div class="breadcrumb mb-4">
+      <a class="breadcrumb-item">Docs</a>
+      <a class="breadcrumb-item">Getting Started</a>
+      <span class="breadcrumb-item active">Introduction</span>
+    </div>
+
+    <h1 class="text-4xl font-900 mb-2">Introduction to super.css</h1>
+    <p class="text-lg text-muted mb-6">A pure CSS framework with 108K+ utility classes, 35+ themes, zero JavaScript, and zero build step.</p>
+
+    <div class="flex gap-2 mb-6">
+      <span class="badge badge-primary badge-pill">v1.0</span>
+      <span class="badge badge-success badge-pill">108K+ classes</span>
+      <span class="badge badge-accent badge-pill">Zero JS</span>
+      <span class="badge badge-warning badge-pill">35+ Themes</span>
+    </div>
+
+    <div class="docs-subtitle">📦 Installation</div>
+    <div class="docs-text mb-2">Add the following line to your HTML <code class="docs-inline-code">&lt;head&gt;</code>:</div>
+    <code class="docs-block-code">&lt;link rel="stylesheet" href="super.css"&gt;</code>
+
+    <div class="docs-subtitle">🎨 Basic Usage</div>
+    <div class="docs-text mb-2">super.css is a utility-first framework. Just add classes to your HTML elements:</div>
+    <code class="docs-block-code">&lt;div class="container mx-auto p-6"&gt;
+  &lt;h1 class="text-4xl font-900 text-gradient-primary"&gt;
+    Hello, World!
+  &lt;/h1&gt;
+  &lt;button class="btn btn-primary btn-pill"&gt;
+    Click Me
+  &lt;/button&gt;
+&lt;/div&gt;</code>
+
+    <div class="docs-subtitle">🎭 Theming</div>
+    <div class="docs-text mb-2">super.css comes with 35+ built-in themes. Set a theme using the <code class="docs-inline-code">data-theme</code> attribute on your HTML tag:</div>
+    <code class="docs-block-code">&lt;html data-theme="dark"&gt;    &lt;!-- Dark theme --&gt;
+&lt;html data-theme="cyberpunk"&gt; &lt;!-- Cyberpunk theme --&gt;
+&lt;html data-theme="nord"&gt;      &lt;!-- Nord theme --&gt;</code>
+
+    <div class="docs-subtitle">📐 Responsive Design</div>
+    <div class="docs-text mb-2">Use responsive prefixes to control behavior at different breakpoints:</div>
+    <code class="docs-block-code">&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"&gt;
+  &lt;div class="card p-4"&gt;Item 1&lt;/div&gt;
+  &lt;div class="card p-4"&gt;Item 2&lt;/div&gt;
+  &lt;div class="card p-4"&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;</code>
+
+    <div class="docs-subtitle">⚡ Available Utilities</div>
+    <div class="docs-text mb-2">super.css includes thousands of utility classes for every CSS property:</div>
+    <div class="grid grid-cols-3 gap-2 mb-4">
+      <div class="card p-3 text-sm">
+        <span class="font-semibold">Spacing</span>
+        <p class="text-xs text-muted mt-1">p-*, m-*, gap-*, mx-auto</p>
+      </div>
+      <div class="card p-3 text-sm">
+        <span class="font-semibold">Typography</span>
+        <p class="text-xs text-muted mt-1">text-*, font-*, text-gradient-*</p>
+      </div>
+      <div class="card p-3 text-sm">
+        <span class="font-semibold">Colors</span>
+        <p class="text-xs text-muted mt-1">bg-*, text-*, border-*</p>
+      </div>
+      <div class="card p-3 text-sm">
+        <span class="font-semibold">Layout</span>
+        <p class="text-xs text-muted mt-1">grid, flex, container, grid-cols-*</p>
+      </div>
+      <div class="card p-3 text-sm">
+        <span class="font-semibold">Effects</span>
+        <p class="text-xs text-muted mt-1">glass, blur-*, shadow-*, rtx</p>
+      </div>
+      <div class="card p-3 text-sm">
+        <span class="font-semibold">Animations</span>
+        <p class="text-xs text-muted mt-1">animate-*, vfx-*, flip-card</p>
+      </div>
+    </div>
+
+    <div class="docs-subtitle">🎯 Components</div>
+    <div class="docs-text mb-2">super.css includes a comprehensive set of pre-built components:</div>
+    <code class="docs-block-code">&lt;!-- Buttons --&gt;
+&lt;button class="btn btn-primary btn-lg btn-pill"&gt;Primary&lt;/button&gt;
+
+&lt;!-- Cards --&gt;
+&lt;div class="card card-hover card-glass p-6"&gt;
+  &lt;h3 class="font-bold"&gt;Card Title&lt;/h3&gt;
+&lt;/div&gt;
+
+&lt;!-- Forms --&gt;
+&lt;input class="input w-full" placeholder="Text input"&gt;
+&lt;select class="select-enhanced w-full"&gt;
+  &lt;option&gt;Option&lt;/option&gt;
+&lt;/select&gt;
+&lt;label class="switch-labeled"&gt;
+  &lt;input type="checkbox" class="switch-enhanced"&gt;
+&lt;/label&gt;</code>
+
+    <div class="docs-subtitle">🌐 Browser Support</div>
+    <div class="docs-text">super.css works in all modern browsers including Chrome, Firefox, Safari, and Edge. No polyfills required.</div>
+
+    <hr class="divider my-6">
+
+    <div class="flex gap-2">
+      <button class="btn btn-primary">Next: Installation →</button>
+      <button class="btn btn-ghost">Edit this page</button>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

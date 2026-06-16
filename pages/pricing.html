@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-glass">
+  <div class="navbar-brand text-gradient-primary font-900">super.price</div>
+  <div class="navbar-nav">
+    <a class="navbar-link">Home</a>
+    <a class="navbar-link">Features</a>
+    <a class="navbar-link active">Pricing</a>
+    <a class="navbar-link">Contact</a>
+  </div>
+  <button class="btn btn-primary btn-sm">Log In</button>
+</nav>
+
+<div class="container mx-auto p-6 py-12">
+
+  <div class="text-center mb-10">
+    <h1 class="text-5xl font-900 mb-2 text-gradient-primary">Simple Pricing</h1>
+    <p class="text-lg text-muted max-w-lg mx-auto">Choose the plan that fits your needs. No hidden fees, no surprises.</p>
+    <div class="flex gap-2 justify-center mt-4 items-center">
+      <span class="text-sm font-semibold">Monthly</span>
+      <input type="checkbox" class="switch-enhanced switch-enhanced-sm">
+      <span class="text-sm font-semibold">Yearly <span class="badge badge-success badge-sm">Save 20%</span></span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-6 max-w-5xl mx-auto">
+    <div class="card card-hover p-6 flex flex-col">
+      <div class="ribbon">Popular</div>
+      <h3 class="text-xl font-bold mb-1">Starter</h3>
+      <p class="text-sm text-muted mb-4">For individuals and small projects</p>
+      <div class="mb-4">
+        <span class="text-4xl font-900">$19</span>
+        <span class="text-muted text-sm">/month</span>
+      </div>
+      <div class="flex flex-col gap-2 mb-6">
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> 5 Projects</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> 10GB Storage</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Basic Analytics</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Community Support</div>
+        <div class="flex items-center gap-2 text-sm text-muted"><span>✗</span> Custom Domain</div>
+        <div class="flex items-center gap-2 text-sm text-muted"><span>✗</span> Team Collaboration</div>
+      </div>
+      <button class="btn btn-outline btn-block mt-auto">Get Started</button>
+    </div>
+
+    <div class="card card-hover p-6 flex flex-col border-2 border-primary relative">
+      <div class="mb-4">
+        <span class="badge badge-primary badge-pill">Most Popular</span>
+      </div>
+      <h3 class="text-xl font-bold mb-1">Professional</h3>
+      <p class="text-sm text-muted mb-4">For growing teams and businesses</p>
+      <div class="mb-4">
+        <span class="text-4xl font-900">$49</span>
+        <span class="text-muted text-sm">/month</span>
+      </div>
+      <div class="flex flex-col gap-2 mb-6">
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Unlimited Projects</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> 100GB Storage</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Advanced Analytics</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Priority Support</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Custom Domain</div>
+        <div class="flex items-center gap-2 text-sm text-muted"><span>✗</span> Team Collaboration</div>
+      </div>
+      <button class="btn btn-primary btn-block mt-auto">Get Started</button>
+    </div>
+
+    <div class="card card-hover p-6 flex flex-col">
+      <h3 class="text-xl font-bold mb-1">Enterprise</h3>
+      <p class="text-sm text-muted mb-4">For large organizations</p>
+      <div class="mb-4">
+        <span class="text-4xl font-900">$99</span>
+        <span class="text-muted text-sm">/month</span>
+      </div>
+      <div class="flex flex-col gap-2 mb-6">
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Unlimited Everything</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> 1TB Storage</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Custom Analytics</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> 24/7 Support</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Custom Domain</div>
+        <div class="flex items-center gap-2 text-sm"><span class="text-success">✓</span> Team Collaboration</div>
+      </div>
+      <button class="btn btn-outline btn-block mt-auto">Contact Sales</button>
+    </div>
+  </div>
+
+  <hr class="divider my-12">
+
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-900 text-center mb-8 text-gradient-secondary">Feature Comparison</h2>
+    <div class="overflow-auto rounded-xl border">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-alt">
+            <th class="p-3 text-left font-semibold">Feature</th>
+            <th class="p-3 text-center font-semibold">Starter</th>
+            <th class="p-3 text-center font-semibold text-primary">Professional</th>
+            <th class="p-3 text-center font-semibold">Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-bottom">
+            <td class="p-3">Projects</td>
+            <td class="p-3 text-center">5</td>
+            <td class="p-3 text-center text-primary font-semibold">Unlimited</td>
+            <td class="p-3 text-center">Unlimited</td>
+          </tr>
+          <tr class="border-bottom">
+            <td class="p-3">Storage</td>
+            <td class="p-3 text-center">10GB</td>
+            <td class="p-3 text-center text-primary font-semibold">100GB</td>
+            <td class="p-3 text-center">1TB</td>
+          </tr>
+          <tr class="border-bottom">
+            <td class="p-3">Team Members</td>
+            <td class="p-3 text-center">1</td>
+            <td class="p-3 text-center text-primary font-semibold">10</td>
+            <td class="p-3 text-center">Unlimited</td>
+          </tr>
+          <tr class="border-bottom">
+            <td class="p-3">Support</td>
+            <td class="p-3 text-center">Community</td>
+            <td class="p-3 text-center text-primary font-semibold">Priority</td>
+            <td class="p-3 text-center">24/7 Dedicated</td>
+          </tr>
+          <tr class="border-bottom">
+            <td class="p-3">Custom Domain</td>
+            <td class="p-3 text-center text-muted">—</td>
+            <td class="p-3 text-center text-primary font-semibold">✓</td>
+            <td class="p-3 text-center">✓</td>
+          </tr>
+          <tr>
+            <td class="p-3">API Access</td>
+            <td class="p-3 text-center text-muted">—</td>
+            <td class="p-3 text-center text-primary font-semibold">✓</td>
+            <td class="p-3 text-center">✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="text-center mt-8">
+    <p class="text-muted text-sm">All plans include a 14-day free trial. No credit card required.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

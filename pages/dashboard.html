@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-dark-glass">
+  <div class="navbar-brand text-gradient-primary font-900">super.dash</div>
+  <div class="navbar-nav">
+    <a class="navbar-link active">Dashboard</a>
+    <a class="navbar-link">Analytics</a>
+    <a class="navbar-link">Orders</a>
+    <a class="navbar-link">Customers</a>
+    <a class="navbar-link">Settings</a>
+  </div>
+  <div class="flex gap-3 items-center">
+    <div class="indicator">
+      <span class="avatar avatar-sm bg-accent text-white font-bold">U</span>
+      <span class="indicator-item indicator-sm status-online"></span>
+    </div>
+  </div>
+</nav>
+
+<div class="container mx-auto p-6">
+
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <h1 class="text-3xl font-900">Dashboard</h1>
+      <p class="text-muted text-sm">Welcome back, Admin. Here's what's happening.</p>
+    </div>
+    <div class="flex gap-2">
+      <button class="btn btn-primary btn-sm">Export</button>
+      <button class="btn btn-ghost btn-sm">Refresh</button>
+    </div>
+  </div>
+
+  <div class="stat-group mb-8">
+    <div class="stat vfx-lift">
+      <div class="flex items-center gap-3">
+        <div class="stat-icon bg-primary text-white">$</div>
+        <div>
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-value">$48,295</div>
+          <div class="stat-desc text-success">↑ 12.5% from last month</div>
+        </div>
+      </div>
+    </div>
+    <div class="stat vfx-lift">
+      <div class="flex items-center gap-3">
+        <div class="stat-icon bg-accent text-white">O</div>
+        <div>
+          <div class="stat-label">Orders</div>
+          <div class="stat-value">1,842</div>
+          <div class="stat-desc text-success">↑ 8.2% from last month</div>
+        </div>
+      </div>
+    </div>
+    <div class="stat vfx-lift">
+      <div class="flex items-center gap-3">
+        <div class="stat-icon bg-success text-white">U</div>
+        <div>
+          <div class="stat-label">Active Users</div>
+          <div class="stat-value">24,563</div>
+          <div class="stat-desc text-success">↑ 18.7% from last month</div>
+        </div>
+      </div>
+    </div>
+    <div class="stat vfx-lift">
+      <div class="flex items-center gap-3">
+        <div class="stat-icon bg-warning text-white">P</div>
+        <div>
+          <div class="stat-label">Pending</div>
+          <div class="stat-value">143</div>
+          <div class="stat-desc text-warning">↓ 3.1% from last month</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-6 mb-8">
+    <div class="col-span-2">
+      <div class="card p-6">
+        <h3 class="font-bold text-lg mb-4">Revenue Overview</h3>
+        <div class="w-full rounded-xl bg-alt" style="height:240px;position:relative;overflow:hidden;">
+          <div style="position:absolute;bottom:0;left:0;right:0;height:180px;display:flex;align-items:flex-end;gap:4px;padding:0 1rem;">
+            <div class="bg-primary rounded-t-md" style="width:8%;height:60%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:45%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:75%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:50%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:85%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:65%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:90%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:55%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:70%;"></div>
+            <div class="bg-primary rounded-t-md" style="width:8%;height:80%;"></div>
+            <div class="bg-accent rounded-t-md" style="width:8%;height:95%;"></div>
+            <div class="bg-accent rounded-t-md" style="width:8%;height:78%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card p-6 mb-4">
+        <h3 class="font-bold text-lg mb-3">Quick Actions</h3>
+        <div class="flex flex-col gap-2">
+          <button class="btn btn-primary btn-sm btn-block">New Order</button>
+          <button class="btn btn-accent btn-sm btn-block">Add User</button>
+          <button class="btn btn-ghost btn-sm btn-block">Generate Report</button>
+          <button class="btn btn-outline btn-sm btn-block">View Analytics</button>
+        </div>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-bold text-lg mb-3">System Health</h3>
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between text-sm"><span>CPU</span><span class="text-success">32%</span></div>
+          <div class="progress"><div class="progress-bar bg-success" style="width:32%"></div></div>
+          <div class="flex justify-between text-sm"><span>Memory</span><span class="text-warning">67%</span></div>
+          <div class="progress"><div class="progress-bar bg-warning" style="width:67%"></div></div>
+          <div class="flex justify-between text-sm"><span>Storage</span><span class="text-primary">45%</span></div>
+          <div class="progress"><div class="progress-bar bg-primary" style="width:45%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-6 mb-8">
+    <h3 class="font-bold text-lg mb-4">Recent Orders</h3>
+    <div class="overflow-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-bottom text-muted">
+            <th class="p-3 text-left font-semibold">Order</th>
+            <th class="p-3 text-left font-semibold">Customer</th>
+            <th class="p-3 text-left font-semibold">Status</th>
+            <th class="p-3 text-left font-semibold">Amount</th>
+            <th class="p-3 text-left font-semibold">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-bottom vfx-lift">
+            <td class="p-3 font-semibold">#ORD-4823</td>
+            <td class="p-3">Alice Johnson</td>
+            <td class="p-3"><span class="badge badge-success badge-sm">Completed</span></td>
+            <td class="p-3">$249.00</td>
+            <td class="p-3 text-muted">2 hours ago</td>
+          </tr>
+          <tr class="border-bottom vfx-lift">
+            <td class="p-3 font-semibold">#ORD-4822</td>
+            <td class="p-3">Bob Williams</td>
+            <td class="p-3"><span class="badge badge-warning badge-sm">Pending</span></td>
+            <td class="p-3">$129.50</td>
+            <td class="p-3 text-muted">5 hours ago</td>
+          </tr>
+          <tr class="border-bottom vfx-lift">
+            <td class="p-3 font-semibold">#ORD-4821</td>
+            <td class="p-3">Carol Davis</td>
+            <td class="p-3"><span class="badge badge-primary badge-sm">Processing</span></td>
+            <td class="p-3">$399.99</td>
+            <td class="p-3 text-muted">Yesterday</td>
+          </tr>
+          <tr class="border-bottom vfx-lift">
+            <td class="p-3 font-semibold">#ORD-4820</td>
+            <td class="p-3">Dan Brown</td>
+            <td class="p-3"><span class="badge badge-error badge-sm">Cancelled</span></td>
+            <td class="p-3">$59.99</td>
+            <td class="p-3 text-muted">Yesterday</td>
+          </tr>
+          <tr class="vfx-lift">
+            <td class="p-3 font-semibold">#ORD-4819</td>
+            <td class="p-3">Eve Martin</td>
+            <td class="p-3"><span class="badge badge-success badge-sm">Completed</span></td>
+            <td class="p-3">$899.00</td>
+            <td class="p-3 text-muted">2 days ago</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

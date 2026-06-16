@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>super.css — Ultimate Demo</title>
+  <link rel="stylesheet" href="super.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-body); color: var(--text-body); transition: background 0.3s, color 0.3s; padding: 0; margin: 0; }
+    .page { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    h2.section-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 3px solid var(--primary); display: inline-block; }
+    .theme-grid { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.5rem; }
+    .theme-btn { padding: 0.35rem 0.7rem; border-radius: 0.5rem; border: 1px solid color-mix(in srgb, var(--neutral) 20%, transparent); cursor: pointer; font-size: 0.75rem; background: var(--bg-card); color: inherit; transition: all 0.2s; }
+    .theme-btn:hover, .theme-btn.active { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 15%, transparent); }
+    .demo-flex { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .demo-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .demo-grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .demo-section { padding: 1.5rem; border-radius: 1rem; margin-bottom: 2rem; border: 1px solid color-mix(in srgb, var(--neutral) 10%, transparent); }
+    .demo-card-sm { padding: 1rem; border-radius: 0.75rem; border: 1px solid color-mix(in srgb, var(--neutral) 10%, transparent); text-align: center; }
+    .meta-info { font-size: 0.7rem; color: color-mix(in srgb, currentColor 50%, transparent); font-family: monospace; margin-top: 0.2rem; }
+    .code-sample { font-size: 0.7rem; font-family: 'Fira Code', monospace; background: color-mix(in srgb, var(--neutral) 8%, transparent); padding: 0.15rem 0.4rem; border-radius: 0.25rem; }
+    .control-bar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: color-mix(in srgb, var(--bg-card) 90%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid color-mix(in srgb, var(--neutral) 10%, transparent); flex-wrap: wrap; margin-bottom: 1.5rem; border-radius: 0 0 0.75rem 0.75rem; }
+    .control-btn { padding: 0.3rem 0.7rem; border-radius: 0.375rem; border: 1px solid color-mix(in srgb, var(--neutral) 20%, transparent); cursor: pointer; font-size: 0.75rem; background: var(--bg-card); color: inherit; transition: all 0.15s; }
+    .control-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .control-btn.active { background: var(--primary); color: #fff; }
+    .class-viewer { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); padding: 2rem; overflow-y: auto; }
+    .class-viewer.open { display: flex; align-items: center; justify-content: center; }
+    .class-viewer-window { background: var(--bg-card); border-radius: 1rem; max-width: 800px; width: 100%; max-height: 80vh; overflow: hidden; display: flex; flex-direction: column; }
+    .class-viewer-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid color-mix(in srgb, var(--neutral) 10%, transparent); }
+    .class-viewer-body { padding: 1rem 1.5rem; overflow-y: auto; flex: 1; display: flex; flex-wrap: wrap; gap: 0.25rem; align-content: start; }
+    .class-viewer-body span { font-family: monospace; font-size: 0.7rem; padding: 0.1rem 0.35rem; border-radius: 0.2rem; background: color-mix(in srgb, var(--neutral) 5%, transparent); border: 1px solid color-mix(in srgb, var(--neutral) 5%, transparent); cursor: pointer; transition: all 0.1s; }
+    .class-viewer-body span:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .force-hover-toggle:checked ~ .force-hover-target *:hover { transition: none !important; }
+    .force-hover-toggle:checked ~ .force-hover-target .is-hovered { transform: scale(1.05) !important; box-shadow: 0 10px 15px rgba(0,0,0,0.1) !important; }
+    .force-hover-target { transition: all 0s; }
+    .inspired-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    @media (max-width:768px) { .inspired-showcase { grid-template-columns: 1fr; } }
+    .hero-section { text-align: center; padding: 4rem 2rem; border-radius: 2rem; margin-bottom: 2rem; position: relative; overflow: hidden; }
+    .hero-section::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 15%, transparent), color-mix(in srgb, var(--secondary) 15%, transparent)); border-radius: inherit; }
+    .hero-section > * { position: relative; z-index: 1; }
+    .logo-text { font-size: 1.2rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+</head>
+<body>
+
+<!-- ===== STICKY CONTROLS ===== -->
+<div class="control-bar" id="controls">
+  <span class="logo-text">super.css</span>
+  <span style="font-size:0.65rem;background:var(--primary);color:#fff;padding:0.1rem 0.4rem;border-radius:999px;">108K+</span>
+
+  <div class="flex gap-1 items-center" style="margin-left:auto;">
+    <label class="flex items-center gap-1 text-xs cursor-pointer">
+      <input type="checkbox" id="force-hover" class="checkbox checkbox-sm" onchange="toggleForceHover()">
+      🔄 Force Hover
+    </label>
+    <button class="control-btn" onclick="showClasses()">📋 Classes</button>
+    <button class="control-btn" onclick="resetTheme()">↺ Reset</button>
+    <a href="playground.html" class="control-btn" style="text-decoration:none;">🎮 Playground</a>
+  </div>
+</div>
+
+<!-- ===== CLASS VIEWER MODAL ===== -->
+<div class="class-viewer" id="class-viewer">
+  <div class="class-viewer-window">
+    <div class="class-viewer-header">
+      <span class="font-bold text-sm">All CSS Classes (<span id="class-count">0</span>)</span>
+      <div class="flex gap-2">
+        <input type="text" id="class-search" class="input input-sm" placeholder="Search..." style="width:200px;" oninput="filterClasses()">
+        <button class="control-btn" onclick="closeClasses()">✕</button>
+      </div>
+    </div>
+    <div class="class-viewer-body" id="class-list"></div>
+  </div>
+</div>
+
+<div class="page force-hover-target" id="main-content">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero-section">
+    <h1 class="text-5xl font-900 mb-3 text-gradient-primary">super.css</h1>
+    <p class="text-lg mb-4" style="color:color-mix(in srgb, currentColor 70%, transparent);">Pure CSS Framework — <strong>108,554 utility classes</strong> · Zero JS · 35+ Themes · RTL · 3D · Components</p>
+    <div class="flex gap-3 justify-center flex-wrap">
+      <span class="badge badge-primary">108K+ classes</span>
+      <span class="badge badge-secondary">Zero JS</span>
+      <span class="badge badge-accent">Pure CSS</span>
+      <span class="badge" style="background:var(--success);color:#fff;">RTL Ready</span>
+      <span class="badge" style="background:var(--warning);color:#fff;">35+ Themes</span>
+    </div>
+  </div>
+
+  <!-- ===== THEME SWITCHER ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🎨 Themes — Test Every Theme</h2>
+    <p class="text-sm mb-2" style="color:color-mix(in srgb, currentColor 60%, transparent);">Click any theme to switch. All components below will re-theme instantly. Dark/Light + 33 extended themes.</p>
+    <div class="theme-grid" id="theme-grid"></div>
+  </div>
+
+  <!-- ===== NAVBAR DEMOS ===== -->
+  <div class="demo-section" style="overflow-x:auto;max-width:100%;">
+    <h2 class="section-title">🧭 Navbar Variants</h2>
+    <div class="flex flex-col gap-3" style="min-width:min-content;">
+
+      <div style="min-width:max-content;">
+        <p class="text-xs font-semibold mb-1">Default Navbar</p>
+        <nav class="navbar">
+          <div class="navbar-brand">Brand</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Services</a>
+            <a class="navbar-link">Contact</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Glass Navbar</p>
+        <nav class="navbar navbar-glass">
+          <div class="navbar-brand">Glass</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Services</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-glass</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Gradient Navbar</p>
+        <nav class="navbar navbar-gradient">
+          <div class="navbar-brand">Gradient</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Portfolio</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-gradient</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Animated Border Navbar</p>
+        <nav class="navbar navbar-border-animated" style="--navbar-radius:0.5rem;">
+          <div class="navbar-brand">Border</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Work</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-border-animated</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Dark Glass Navbar</p>
+        <nav class="navbar navbar-dark-glass">
+          <div class="navbar-brand">Dark Glass</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">Projects</a>
+            <a class="navbar-link">Contact</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-dark-glass</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Centered Navbar</p>
+        <nav class="navbar navbar-centered">
+          <div class="navbar-centered-inner">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Services</a>
+            <a class="navbar-link">Blog</a>
+            <a class="navbar-link">Contact</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-centered</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Highlight Navbar</p>
+        <nav class="navbar navbar-highlight">
+          <div class="navbar-brand">Highlight</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Services</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-highlight</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Minimal Navbar</p>
+        <nav class="navbar navbar-minimal">
+          <div class="navbar-brand">Minimal</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Work</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-minimal</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Floating Navbar</p>
+        <nav class="navbar navbar-floating">
+          <div class="navbar-brand">Floating</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Contact</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-floating</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Sticky Navbar</p>
+        <nav class="navbar navbar-sticky" style="position:relative;top:auto;">
+          <div class="navbar-brand">Sticky</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Contact</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-sticky</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Transparent Navbar</p>
+        <nav class="navbar navbar-transparent">
+          <div class="navbar-brand">Transparent</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Services</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-transparent</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Glass Primary Navbar</p>
+        <nav class="navbar navbar-glass-primary">
+          <div class="navbar-brand">Glass Primary</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Contact</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-glass-primary</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Corner Scoop Navbar</p>
+        <nav class="navbar navbar-corner-scoop">
+          <div class="navbar-brand">Corner</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Work</a>
+          </div>
+        </nav>
+        <span class="code-sample">.navbar-corner-scoop</span>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Animated Border Navbar (reverse)</p>
+        <nav class="navbar navbar-border-animated navbar-border-animated-reverse" style="--navbar-radius:0.5rem;">
+          <div class="navbar-brand">Reverse</div>
+          <div class="navbar-nav">
+            <a class="navbar-link active">Home</a>
+            <a class="navbar-link">About</a>
+            <a class="navbar-link">Work</a>
+          </div>
+        </nav>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold mb-1">Landing Page Navbar (centered glass pill)</p>
+        <nav class="navbar-landing">
+          <a class="navbar-link active">Home</a>
+          <a class="navbar-link">Price</a>
+          <a class="navbar-link">Contact</a>
+          <a class="navbar-link">Services</a>
+          <a class="navbar-link">About</a>
+        </nav>
+        <span class="code-sample">.navbar-landing</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== GRADIENT TEXT ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🌈 Gradient Text</h2>
+    <div class="demo-flex mb-3">
+      <span class="text-2xl font-900 text-gradient-primary">Primary</span>
+      <span class="text-2xl font-900 text-gradient-secondary">Secondary</span>
+      <span class="text-2xl font-900 text-gradient-accent">Accent</span>
+      <span class="text-2xl font-900 text-gradient-rainbow">Rainbow</span>
+      <span class="text-2xl font-900 text-gradient-sunset">Sunset</span>
+      <span class="text-2xl font-900 text-gradient-ocean">Ocean</span>
+      <span class="text-2xl font-900 text-gradient-forest">Forest</span>
+      <span class="text-2xl font-900 text-gradient-fire">Fire</span>
+    </div>
+    <div class="demo-flex">
+      <span class="text-xl font-bold text-gradient-primary">class="text-gradient-primary"</span>
+      <span class="text-xl font-bold text-gradient-rainbow">class="text-gradient-rainbow"</span>
+      <span class="text-xl font-900 animate-rainbow-shift">✨ animate-rainbow-shift</span>
+    </div>
+  </div>
+
+  <!-- ===== NEW INSPIRED BUTTONS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🔥 New Fancy Buttons (Inspired)</h2>
+    <div class="demo-flex">
+      <button class="btn-glow">Glow Button</button>
+      <span class="code-sample">.btn-glow</span>
+      <button class="btn-glow-border">Glow Border</button>
+      <span class="code-sample">.btn-glow-border</span>
+      <button class="btn-portfolio">Portfolio Btn</button>
+      <span class="code-sample">.btn-portfolio</span>
+      <button class="btn-white">White Button</button>
+      <span class="code-sample">.btn-white</span>
+      <button class="btn btn-glow" style="padding:0.5rem 1.5rem;">Glow + btn</button>
+    </div>
+  </div>
+
+  <!-- ===== COMPONENTS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🧩 All Components</h2>
+
+    <!-- Buttons -->
+    <h3 class="font-bold text-sm mb-2 mt-3">Buttons</h3>
+    <div class="demo-flex">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-accent">Accent</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-glass">Glass</button>
+      <button class="btn btn-soft">Soft</button>
+      <button class="btn btn-gradient">Gradient</button>
+      <button class="btn btn-neu">Neu</button>
+      <button class="btn btn-success">Success</button>
+      <button class="btn btn-error">Error</button>
+      <button class="btn btn-warning">Warning</button>
+      <button class="btn btn-info">Info</button>
+      <button class="btn btn-primary btn-sm">sm</button>
+      <button class="btn btn-primary btn-lg">lg</button>
+      <button class="btn btn-primary btn-pill">Pill</button>
+      <button class="btn btn-primary btn-rounded">Rounded</button>
+      <button class="btn btn-primary btn-block">Block</button>
+    </div>
+
+    <!-- Cards -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Cards</h3>
+    <div class="demo-grid-3">
+      <div class="card card-hover p-4"><h4 class="font-bold">Hover Card</h4><p class="text-sm text-muted">Elevates on hover</p></div>
+      <div class="card card-glass p-4"><h4 class="font-bold">Glass Card</h4><p class="text-sm">Frosted glass</p></div>
+      <div class="card card-gradient p-4 text-white"><h4 class="font-bold">Gradient</h4><p class="text-sm opacity-75">Colorful bg</p></div>
+      <div class="card card-border p-4"><h4 class="font-bold">Border Card</h4><p class="text-sm text-muted">Top border accent</p></div>
+      <div class="card card-flat p-4"><h4 class="font-bold">Flat Card</h4><p class="text-sm text-muted">No shadow</p></div>
+      <div class="card card-elevate p-4"><h4 class="font-bold">Elevate</h4><p class="text-sm text-muted">Hover lifts up</p></div>
+    </div>
+
+    <!-- Badges & Tags -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Badges & Tags</h3>
+    <div class="demo-flex">
+      <span class="badge badge-primary">Primary</span>
+      <span class="badge badge-secondary">Secondary</span>
+      <span class="badge badge-accent">Accent</span>
+      <span class="badge badge-success">Success</span>
+      <span class="badge badge-error">Error</span>
+      <span class="badge badge-warning">Warning</span>
+      <span class="badge badge-info">Info</span>
+      <span class="badge badge-outline">Outline</span>
+      <span class="badge badge-pill badge-primary">Pill</span>
+      <span class="badge badge-dot badge-primary"></span>
+      <span class="tag">Tag</span>
+      <span class="tag tag-primary">Tag Primary</span>
+    </div>
+
+    <!-- Alerts -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Alerts</h3>
+    <div class="flex flex-col gap-2">
+      <div class="alert alert-primary">📌 Primary alert — info message</div>
+      <div class="alert alert-success">✅ Success — action completed</div>
+      <div class="alert alert-warning">⚠️ Warning — check before proceeding</div>
+      <div class="alert alert-error">❌ Error — something went wrong</div>
+      <div class="alert alert-info">ℹ️ Info — general notification</div>
+      <div class="alert alert-primary alert-soft">Soft Primary</div>
+      <div class="alert alert-success alert-soft">Soft Success</div>
+    </div>
+
+    <!-- Forms -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Form Elements</h3>
+    <div class="demo-grid-3">
+      <div><input class="input w-full" placeholder="Default input"></div>
+      <div><input class="input input-sm w-full" placeholder="Small input"></div>
+      <div><input class="input input-lg w-full" placeholder="Large input"></div>
+      <div><input class="input input-error w-full" placeholder="Error state"></div>
+      <div><input class="input input-success w-full" placeholder="Success state"></div>
+      <div><input class="input input-glass w-full" placeholder="Glass input"></div>
+      <div><textarea class="textarea w-full" placeholder="Textarea" rows="2"></textarea><span class="code-sample">.textarea</span></div>
+      <div><textarea class="textarea textarea-sm w-full" placeholder="Small textarea" rows="2"></textarea><span class="code-sample">.textarea-sm</span></div>
+      <div><textarea class="textarea textarea-lg w-full" placeholder="Large textarea" rows="3"></textarea><span class="code-sample">.textarea-lg</span></div>
+      <div><textarea class="textarea textarea-error w-full" placeholder="Error state" rows="2"></textarea><span class="code-sample">.textarea-error</span></div>
+      <div><textarea class="textarea textarea-success w-full" placeholder="Success state" rows="2"></textarea><span class="code-sample">.textarea-success</span></div>
+      <div><textarea class="textarea textarea-glass w-full" placeholder="Glass textarea" rows="2" style="color:#fff;"></textarea><span class="code-sample">.textarea-glass</span></div>
+      <div><select class="select w-full"><option>Option 1</option><option>Option 2</option></select></div>
+      <div class="flex gap-3 items-center">
+        <label class="flex items-center gap-1 text-sm"><input type="checkbox" class="checkbox" checked> Check</label>
+        <label class="flex items-center gap-1 text-sm"><input type="radio" class="radio" name="r" checked> Radio</label>
+        <label class="flex items-center gap-1 text-sm"><input type="checkbox" class="switch" checked> Toggle</label>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Progress</h3>
+    <div class="flex flex-col gap-2">
+      <div class="progress w-full"><div class="progress-bar bg-primary" style="width:70%"></div></div>
+      <div class="progress w-full"><div class="progress-bar bg-secondary" style="width:45%"></div></div>
+      <div class="progress w-full"><div class="progress-bar bg-success" style="width:90%"></div></div>
+      <div class="progress w-full progress-sm"><div class="progress-bar bg-warning" style="width:60%"></div></div>
+    </div>
+
+    <!-- Avatars -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Avatars</h3>
+    <div class="demo-flex">
+      <div class="avatar avatar-xs bg-primary text-white">XS</div>
+      <div class="avatar avatar-sm bg-secondary text-white">S</div>
+      <div class="avatar bg-accent text-white">M</div>
+      <div class="avatar avatar-lg bg-primary text-white">L</div>
+      <div class="avatar avatar-xl bg-secondary text-white">XL</div>
+      <div class="avatar avatar-2xl bg-accent text-white">2X</div>
+    </div>
+
+    <!-- Skeleton -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Skeleton Loaders</h3>
+    <div class="demo-flex">
+      <div class="skeleton h-4 w-48"></div>
+      <div class="skeleton h-8 w-32"></div>
+      <div class="skeleton skeleton-avatar"></div>
+      <div class="skeleton skeleton-text w-64"></div>
+      <div class="skeleton skeleton-block w-48 h-24"></div>
+    </div>
+
+    <!-- Tooltips -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Tooltips</h3>
+    <div class="demo-flex">
+      <div class="tooltip tooltip-top" data-tip="Top tooltip">Hover top</div>
+      <div class="tooltip tooltip-bottom" data-tip="Bottom tooltip">Hover bottom</div>
+      <div class="tooltip tooltip-left" data-tip="Left tooltip">Hover left</div>
+      <div class="tooltip tooltip-right" data-tip="Right tooltip">Hover right</div>
+    </div>
+
+    <!-- Toast -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Toast</h3>
+    <div class="toast toast-top" onclick="this.style.opacity='0';setTimeout(()=>this.remove(),300)" style="cursor:pointer;">Top toast (click to dismiss)</div>
+    <div class="toast" onclick="this.style.opacity='0';setTimeout(()=>this.remove(),300)" style="cursor:pointer;">Default toast (click)</div>
+    <div class="toast toast-success" onclick="showToast('✅ Success!', 'success')" style="cursor:pointer;">✅ Click for Success toast</div>
+    <div class="toast toast-error" onclick="showToast('❌ Error!', 'error')" style="cursor:pointer;">❌ Click for Error toast</div>
+
+    <!-- Tabs -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Tabs</h3>
+    <div class="tabs">
+      <a class="tab tab-active">Active</a>
+      <a class="tab">Tab 2</a>
+      <a class="tab">Tab 3</a>
+      <a class="tab" disabled>Disabled</a>
+    </div>
+    <div class="tabs tabs-pills mt-2">
+      <a class="tab tab-active">Pill 1</a>
+      <a class="tab">Pill 2</a>
+    </div>
+
+    <!-- Breadcrumb -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Breadcrumb</h3>
+    <nav class="breadcrumb"><a>Home</a><a>Category</a><span>Current</span></nav>
+
+    <!-- Pagination -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Pagination</h3>
+    <div class="pagination">
+      <span class="pagination-item disabled">«</span>
+      <span class="pagination-item active">1</span>
+      <span class="pagination-item">2</span>
+      <span class="pagination-item">3</span>
+      <span class="pagination-item">»</span>
+    </div>
+
+    <!-- Kbd -->
+    <h3 class="font-bold text-sm mb-2 mt-4">KBD</h3>
+    <div class="demo-flex">
+      <kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd>
+      <kbd class="kbd">⌥</kbd><kbd class="kbd">⌫</kbd>
+    </div>
+
+    <!-- Divider -->
+    <h3 class="font-bold text-sm mb-2 mt-4">Divider</h3>
+    <hr class="divider">
+    <hr class="divider divider-primary">
+    <hr class="divider divider-secondary">
+  </div>
+
+  <!-- ===== daisyUI COMPONENTS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🧩 daisyUI-Style Components</h2>
+
+    <div class="demo-grid-3">
+      <!-- Accordion -->
+      <div class="demo-card-sm">
+        <div class="font-bold text-sm mb-2">Accordion</div>
+        <div class="accordion" style="border:1px solid color-mix(in srgb, var(--neutral) 10%, transparent);border-radius:0.5rem;">
+          <div class="accordion-item"><button class="accordion-header active">Item 1</button><div class="accordion-body" style="max-height:500px;opacity:1;">Content 1</div></div>
+          <div class="accordion-item"><button class="accordion-header">Item 2</button><div class="accordion-body">Content 2</div></div>
+        </div>
+        <span class="code-sample">.accordion</span>
+      </div>
+
+      <!-- Radial Progress -->
+      <div class="demo-card-sm">
+        <div class="font-bold text-sm mb-2">Radial Progress</div>
+        <div class="radial-progress text-primary" style="--value:75">75%</div>
+        <span class="code-sample">.radial-progress</span>
+      </div>
+
+      <!-- Rating -->
+      <div class="demo-card-sm">
+        <div class="font-bold text-sm mb-1">Rating</div>
+        <div class="rating mb-1"><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star">★</span><span class="rating-star">★</span></div>
+        <div class="rating rating-lg rating-gradient mb-1"><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star">★</span></div>
+        <div class="rating rating-interactive mb-1"><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star">★</span><span class="rating-star">★</span></div>
+        <div class="rating rating-xl"><span class="rating-star filled animated">★</span><span class="rating-star filled animated">★</span><span class="rating-star filled animated">★</span><span class="rating-star animated">★</span><span class="rating-star animated">★</span></div>
+        <span class="code-sample mt-1">.rating .rating-star.filled .rating-lg .rating-gradient .rating-interactive .animated</span>
+      </div>
+
+      <!-- Stack -->
+      <div class="demo-card-sm">
+        <div class="font-bold text-sm mb-2">Stack</div>
+        <div class="stack" style="height:100px;">
+          <div class="bg-primary text-white p-4 rounded-lg">Layer 1</div>
+          <div class="bg-secondary text-white p-4 rounded-lg">Layer 2</div>
+          <div class="bg-accent text-white p-4 rounded-lg">Layer 3</div>
+        </div>
+        <span class="code-sample">.stack</span>
+      </div>
+
+      <!-- Join -->
+      <div class="demo-card-sm">
+        <div class="font-bold text-sm mb-2">Join</div>
+        <div class="join"><button class="btn btn-primary btn-sm">Left</button><button class="btn btn-primary btn-sm">Mid</button><button class="btn btn-primary btn-sm">Right</button></div>
+        <span class="code-sample">.join</span>
+      </div>
+
+      <!-- Indicator -->
+      <div class="demo-card-sm">
+        <div class="font-bold text-sm mb-2">Indicator</div>
+        <div class="indicator"><div class="card p-4 text-sm">Notifications</div><span class="indicator-item">3</span></div>
+        <span class="code-sample">.indicator</span>
+      </div>
+
+      <!-- Swap -->
+      <div class="demo-card-sm">
+        <div class="font-bold text-sm mb-2">Swap</div>
+        <label class="swap swap-rotate text-2xl"><input type="checkbox"><span class="swap-on">😎</span><span class="swap-off">😴</span></label>
+        <span class="code-sample">.swap</span>
+      </div>
+
+      <!-- Countdown -->
+      <div class="demo-card-sm">
+        <div class="font-bold text-sm mb-2">Countdown</div>
+        <div class="countdown"><div class="countdown-value text-primary font-bold text-3xl">42</div><div class="countdown-label text-xs">days</div></div>
+        <span class="code-sample">.countdown</span>
+      </div>
+
+      <!-- Mockup Browser -->
+      <div class="demo-card-sm" style="grid-column:span 2;">
+        <div class="font-bold text-sm mb-2">Mockup Browser</div>
+        <div class="mockup-browser"><div class="mockup-browser-toolbar"><div class="mockup-browser-dots"><span class="mockup-browser-dot"></span><span class="mockup-browser-dot"></span><span class="mockup-browser-dot"></span></div><div class="mockup-browser-url">https://super.css</div></div><div class="mockup-browser-body"><div class="text-sm">Browser content goes here</div></div></div>
+        <span class="code-sample">.mockup-browser</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INSPIRED SHOWCASE (portfolio + sign in + fancy btn) ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🎯 Inspired Showcase</h2>
+
+    <div class="inspired-showcase">
+      <!-- Portfolio Hero -->
+      <div class="card p-6" style="background:color-mix(in srgb, var(--neutral) 5%, transparent);">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+          <div class="avatar avatar-lg bg-primary text-white font-bold" style="font-size:1.5rem;">A</div>
+          <div>
+            <h3 class="font-bold text-lg">Abdullah</h3>
+            <div class="typing-cursor"><span class="typing-text font-bold"></span></div>
+          </div>
+        </div>
+        <p class="text-sm mb-3" style="color:color-mix(in srgb, currentColor 65%, transparent);">Full-stack developer passionate about creating beautiful, functional web experiences.</p>
+        <div class="flex gap-2 mb-3">
+          <a class="social-icon" href="#">GH</a>
+          <a class="social-icon" href="#">IN</a>
+          <a class="social-icon" href="#">TW</a>
+        </div>
+        <button class="btn-portfolio" style="font-size:0.85rem;">Hire Me</button>
+      </div>
+
+      <!-- Glass Sign In Form -->
+      <div class="form-glass" style="background:color-mix(in srgb, var(--neutral) 5%, transparent);">
+        <h3 class="font-bold text-lg mb-3 text-center">Sign In</h3>
+        <div class="mb-3">
+          <div class="input-glass-icon">
+            <input class="input-glass w-full" placeholder="Username">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="input-glass-icon">
+            <input class="input-glass w-full" type="password" placeholder="Password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+        </div>
+        <div class="flex justify-between text-xs mb-3" style="color:color-mix(in srgb, currentColor 60%, transparent);">
+          <label><input type="checkbox" class="checkbox checkbox-sm" checked> Remember me</label>
+          <a href="#" style="color:var(--primary);">Forgot?</a>
+        </div>
+        <button class="btn-white">Sign In</button>
+        <p class="text-xs text-center mt-2" style="color:color-mix(in srgb, currentColor 50%, transparent);">Don't have an account? <a href="#" style="color:var(--primary);font-weight:600;">Register</a></p>
+      </div>
+
+      <!-- Fancy Glow Button Showcase -->
+      <div class="card p-6 text-center" style="background:#161616;color:#fff;grid-column:1/-1;">
+        <h3 class="font-bold text-lg mb-3" style="color:#fff;">Fancy Glow Buttons (dark background)</h3>
+        <div class="flex gap-4 justify-center flex-wrap">
+          <button class="btn-glow">Follow</button>
+          <button class="btn-glow-border">GitHub</button>
+          <button class="btn-glow" style="padding:0.5rem 1.5rem;">⭐ Star</button>
+          <div class="w-full text-center mt-2"><span class="code-sample" style="background:#333;color:#aaa;">.btn-glow .btn-glow-border</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NEW ANIMATIONS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">✨ New Animations</h2>
+    <div class="demo-grid-4">
+      <div class="card p-4 text-center"><div class="animate-float-slow text-primary text-3xl">☁️</div><span class="code-sample">float-slow</span></div>
+      <div class="card p-4 text-center"><div class="animate-pulse-glow text-primary text-3xl w-12 h-12 mx-auto rounded-full bg-primary/20"></div><span class="code-sample">pulse-glow</span></div>
+      <div class="card p-4 text-center"><div class="animate-bounce-in text-primary text-3xl">⚡</div><span class="code-sample">bounce-in</span></div>
+      <div class="card p-4 text-center"><div class="animate-zoom-in text-primary text-3xl">🔍</div><span class="code-sample">zoom-in</span></div>
+      <div class="card p-4 text-center"><div class="animate-rotate-in text-primary text-3xl">🔄</div><span class="code-sample">rotate-in</span></div>
+      <div class="card p-4 text-center"><div class="animate-flip-in text-primary text-3xl">🃏</div><span class="code-sample">flip-in</span></div>
+      <div class="card p-4 text-center"><div class="animate-heart-beat text-error text-3xl">❤️</div><span class="code-sample">heart-beat</span></div>
+      <div class="card p-4 text-center"><div class="animate-jiggle text-warning text-3xl">🍮</div><span class="code-sample">jiggle</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 3D EFFECTS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🧊 3D & Special Effects</h2>
+    <div class="demo-grid-3">
+      <div class="flip-card" style="height:120px;"><div class="flip-card-inner"><div class="flip-card-front bg-primary text-white flex items-center justify-center rounded-lg font-bold">Front</div><div class="flip-card-back bg-secondary text-white flex items-center justify-center rounded-lg font-bold">Back</div></div></div>
+      <div class="card p-4 text-center"><div class="parallax parallax-mid bg-primary text-white p-4 rounded-lg"><span class="font-bold">Parallax</span></div><span class="code-sample">.parallax</span></div>
+      <div class="card p-4 text-center"><div class="glass p-4 rounded-lg" style="backdrop-filter:blur(20px);background:color-mix(in srgb, var(--bg-card) 50%, transparent);"><span class="font-bold">Glass</span></div><span class="code-sample">.glass</span></div>
+      <div class="card p-4 text-center"><div class="holo p-4 rounded-lg"><span class="font-bold">Holographic</span></div><span class="code-sample">.holo</span></div>
+      <div class="card p-4 text-center"><div class="neu p-4 rounded-lg"><span class="font-bold">Neumorphic</span></div><span class="code-sample">.neu</span></div>
+      <div class="card p-4 text-center"><div class="blob bg-primary text-white w-20 h-20 mx-auto flex items-center justify-center font-bold">B</div><span class="code-sample">.blob</span></div>
+    </div>
+  </div>
+
+  <!-- ===== SIDEBAR DEMO ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">📂 Sidebar (open in new tab to see)</h2>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;border:1px solid var(--border);border-radius:0.75rem;overflow:hidden;">
+        <div style="display:flex;height:180px;">
+          <div style="width:12rem;background:var(--bg-card);border-right:1px solid var(--border);display:flex;flex-direction:column;font-size:0.875rem;">
+            <div style="padding:0.75rem 1rem;border-bottom:1px solid var(--border);font-weight:700;">My App</div>
+            <div style="padding:0.5rem 0.75rem;display:flex;align-items:center;gap:0.5rem;background:color-mix(in srgb, var(--primary) 12%, transparent);color:var(--primary);border-radius:0.5rem;margin:0.125rem 0.5rem;">🏠 Home</div>
+            <div style="padding:0.5rem 0.75rem;display:flex;align-items:center;gap:0.5rem;border-radius:0.5rem;margin:0.125rem 0.5rem;">📊 Analytics</div>
+            <div style="padding:0.5rem 0.75rem;display:flex;align-items:center;gap:0.5rem;border-radius:0.5rem;margin:0.125rem 0.5rem;">⚙️ Settings</div>
+            <div style="margin-top:auto;padding:0.75rem 1rem;border-top:1px solid var(--border);font-size:0.75rem;color:var(--text-alt);">© 2026</div>
+          </div>
+          <div style="flex:1;background:var(--bg-body);display:flex;align-items:center;justify-content:center;font-size:0.875rem;color:var(--text-alt);">Content Area</div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:200px;border:1px solid var(--border);border-radius:0.75rem;overflow:hidden;">
+        <div style="display:flex;height:180px;">
+          <div style="width:4rem;background:var(--bg-card);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:0.5rem 0;font-size:1.25rem;gap:0.5rem;">
+            <div style="padding:0.5rem;font-size:0.75rem;font-weight:700;border-bottom:1px solid var(--border);width:100%;text-align:center;">M</div>
+            <div style="padding:0.5rem;background:color-mix(in srgb, var(--primary) 12%, transparent);border-radius:0.5rem;">🏠</div>
+            <div style="padding:0.5rem;border-radius:0.5rem;">📊</div>
+            <div style="padding:0.5rem;border-radius:0.5rem;">⚙️</div>
+          </div>
+          <div style="flex:1;background:var(--bg-body);display:flex;align-items:center;justify-content:center;font-size:0.875rem;color:var(--text-alt);">Mini Sidebar</div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-flex mt-2">
+      <span class="code-sample">.sidebar</span>
+      <span class="code-sample">.sidebar-mini</span>
+      <span class="code-sample">.sidebar-glass</span>
+      <span class="code-sample">.sidebar-dark</span>
+      <span class="code-sample">.sidebar-float</span>
+      <span class="code-sample">.sidebar-item.active</span>
+    </div>
+  </div>
+
+  <!-- ===== LIQUID GLASS SHOWCASE ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">💧 Liquid Glass System</h2>
+    <div class="demo-flex flex-wrap gap-2 items-center">
+      <div class="glass-primary p-4 rounded-xl text-center" style="min-width:100px;"><div class="font-bold text-sm">Primary</div><div class="text-xs">.glass-primary</div></div>
+      <div class="glass-secondary p-4 rounded-xl text-center" style="min-width:100px;"><div class="font-bold text-sm">Secondary</div><div class="text-xs">.glass-secondary</div></div>
+      <div class="glass-accent p-4 rounded-xl text-center" style="min-width:100px;"><div class="font-bold text-sm">Accent</div><div class="text-xs">.glass-accent</div></div>
+      <div class="glass-success p-4 rounded-xl text-center" style="min-width:100px;"><div class="font-bold text-sm">Success</div><div class="text-xs">.glass-success</div></div>
+      <div class="glass-warning p-4 rounded-xl text-center" style="min-width:100px;"><div class="font-bold text-sm">Warning</div><div class="text-xs">.glass-warning</div></div>
+    </div>
+    <div class="demo-flex flex-wrap gap-2 items-center mt-2">
+      <div class="glass-morph p-4 rounded-2xl text-center" style="min-width:120px;"><div class="font-bold text-sm">Morph</div><div class="text-xs">.glass-morph</div></div>
+      <div class="glass-frost p-4 rounded-2xl text-center" style="min-width:120px;"><div class="font-bold text-sm">Frost</div><div class="text-xs">.glass-frost</div></div>
+      <div class="glass-crystal p-4 rounded-xl text-center" style="min-width:120px;"><div class="font-bold text-sm">Crystal</div><div class="text-xs">.glass-crystal</div></div>
+      <div class="glass-pearl p-4 rounded-xl text-center" style="min-width:120px;"><div class="font-bold text-sm">Pearl</div><div class="text-xs">.glass-pearl</div></div>
+      <div class="glass-ice p-4 rounded-xl text-center" style="min-width:120px;"><div class="font-bold text-sm">Ice</div><div class="text-xs">.glass-ice</div></div>
+    </div>
+    <div class="demo-flex flex-wrap gap-2 items-center mt-2">
+      <button class="glass-btn">Glass Button</button>
+      <button class="glass-btn glass-btn-primary">Glass Primary</button>
+      <div class="glass-card" style="min-width:140px;"><div class="font-bold text-sm">Glass Card</div><div class="text-xs">hover me</div></div>
+      <input class="glass-input" placeholder="Glass input" style="max-width:160px;">
+    </div>
+    <div class="demo-flex mt-2">
+      <span class="code-sample">.glass-{color}</span>
+      <span class="code-sample">.glass-morph</span>
+      <span class="code-sample">.glass-frost</span>
+      <span class="code-sample">.glass-crystal</span>
+      <span class="code-sample">.glass-pearl</span>
+      <span class="code-sample">.glass-btn</span>
+      <span class="code-sample">.glass-card</span>
+      <span class="code-sample">.glass-input</span>
+    </div>
+  </div>
+
+  <!-- ===== SHADOWS & EFFECTS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">💡 Colored Shadows</h2>
+    <div class="demo-flex">
+      <div class="card p-4 shadow-primary">shadow-primary</div>
+      <div class="card p-4 shadow-secondary">shadow-secondary</div>
+      <div class="card p-4 shadow-accent">shadow-accent</div>
+      <div class="card p-4 shadow-success">shadow-success</div>
+      <div class="card p-4 shadow-warning">shadow-warning</div>
+      <div class="card p-4 shadow-error">shadow-error</div>
+      <div class="card p-4 shadow-info">shadow-info</div>
+      <div class="card p-4 shadow-primary-lg">shadow-primary-lg</div>
+    </div>
+  </div>
+
+  <!-- ===== ANIMATED BORDERS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">✨ Animated Borders (Fixed ✅)</h2>
+    <div class="demo-flex">
+      <div class="border-animated p-4 rounded-xl"><span class="font-bold">Default</span></div>
+      <div class="border-animated border-animated-rainbow p-4 rounded-xl"><span class="font-bold">Rainbow</span></div>
+      <div class="border-animated border-animated-glow p-4 rounded-xl"><span class="font-bold">Glow</span></div>
+      <div class="border-animated border-animated-primary p-4 rounded-xl"><span class="font-bold">Primary</span></div>
+      <div class="border-animated border-animated-secondary p-4 rounded-xl"><span class="font-bold">Secondary</span></div>
+      <div class="border-animated border-animated-thick p-4 rounded-xl"><span class="font-bold">Thick</span></div>
+      <div class="border-animated border-animated-thin p-4 rounded-xl"><span class="font-bold">Thin</span></div>
+      <div class="border-animated border-animated-dash p-4 rounded-xl"><span class="font-bold">Dashed</span></div>
+      <div class="border-animated border-animated-reverse p-4 rounded-xl"><span class="font-bold">Reverse</span></div>
+    </div>
+  </div>
+
+  <!-- ===== GRADIENTS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🎨 New Gradient Backgrounds</h2>
+    <div class="demo-grid-4">
+      <div class="bg-gradient-fire text-white p-4 rounded-lg text-center font-bold">Fire</div>
+      <div class="bg-gradient-ocean text-white p-4 rounded-lg text-center font-bold">Ocean</div>
+      <div class="bg-gradient-forest text-white p-4 rounded-lg text-center font-bold">Forest</div>
+      <div class="bg-gradient-sunset text-white p-4 rounded-lg text-center font-bold">Sunset</div>
+      <div class="bg-gradient-ice p-4 rounded-lg text-center font-bold" style="color:#1e293b;">Ice</div>
+      <div class="bg-gradient-midnight text-white p-4 rounded-lg text-center font-bold">Midnight</div>
+      <div class="bg-gradient-candy text-white p-4 rounded-lg text-center font-bold">Candy</div>
+      <div class="bg-gradient-neon text-white p-4 rounded-lg text-center font-bold">Neon</div>
+    </div>
+  </div>
+
+  <!-- ===== LOADING SPINNERS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">⏳ Loading Spinners</h2>
+    <div class="demo-flex">
+      <div class="loading-ring"></div>
+      <div class="loading-ring loading-ring-secondary"></div>
+      <div class="loading-ring loading-ring-success"></div>
+      <div class="loading-ring loading-ring-lg"></div>
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+      <div class="loading-bars"><span></span><span></span><span></span><span></span></div>
+      <div class="spinner"></div>
+      <div class="spinner spinner-lg spinner-secondary"></div>
+    </div>
+  </div>
+
+  <!-- ===== MASK ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🎭 Mask Shapes</h2>
+    <div class="demo-flex">
+      <div class="mask-circle bg-primary text-white w-16 h-16 flex items-center justify-center font-bold">C</div>
+      <div class="mask-squircle bg-secondary text-white w-16 h-16 flex items-center justify-center font-bold">S</div>
+      <div class="mask-hexagon bg-accent text-white w-16 h-16 flex items-center justify-center font-bold">H</div>
+      <div class="mask-star bg-warning text-white w-16 h-16 flex items-center justify-center font-bold">★</div>
+      <div class="mask-triangle bg-error text-white w-16 h-16 flex items-center justify-center font-bold">△</div>
+      <div class="mask-heart bg-red-500 text-white w-16 h-16 flex items-center justify-center font-bold">♥</div>
+      <div class="mask-diamond bg-success text-white w-16 h-16 flex items-center justify-center font-bold">◇</div>
+    </div>
+  </div>
+
+  <!-- ===== TYPOGRAPHY ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🔤 Typography</h2>
+    <p class="text-xs">text-xs</p>
+    <p class="text-sm">text-sm</p>
+    <p class="text-base">text-base</p>
+    <p class="text-lg">text-lg</p>
+    <p class="text-xl">text-xl</p>
+    <p class="text-2xl">text-2xl</p>
+    <p class="text-3xl">text-3xl</p>
+    <p class="text-4xl font-bold">text-4xl Bold</p>
+    <p class="text-5xl font-900 text-gradient-primary">text-5xl Gradient</p>
+    <div class="demo-flex mt-2">
+      <span class="font-thin">Thin</span>
+      <span class="font-normal">Normal</span>
+      <span class="font-semibold">Semibold</span>
+      <span class="font-bold">Bold</span>
+      <span class="font-900">ExtraBold</span>
+    </div>
+    <div class="demo-flex mt-2">
+      <span class="text-left">Left</span>
+      <span class="text-center">Center</span>
+      <span class="text-right">Right</span>
+      <span class="uppercase">UPPER</span>
+      <span class="lowercase">LOWER</span>
+      <span class="capitalize">capitalize</span>
+      <span class="underline">Underline</span>
+      <span class="line-through">Strike</span>
+    </div>
+  </div>
+
+  <!-- ===== ICONS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🔣 Icon System</h2>
+    <div class="demo-flex flex-wrap gap-2 items-center">
+      <div class="icon-circle icon-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="icon-circle icon-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <div class="icon-circle icon-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div class="icon-circle icon-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="icon-circle icon-warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="icon-circle icon-error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+      <div class="icon-circle icon-info icon-glow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+    </div>
+    <div class="demo-flex flex-wrap gap-2 items-center mt-2">
+      <span class="code-sample">.icon-circle .icon-primary</span>
+      <span class="code-sample">.icon-secondary</span>
+      <span class="code-sample">.icon-success</span>
+      <span class="code-sample">.icon-warning</span>
+      <span class="code-sample">.icon-error</span>
+      <span class="code-sample">.icon-glow</span>
+    </div>
+    <div class="demo-flex flex-wrap gap-3 items-center mt-3">
+      <div class="icon-circle icon-primary icon-circle-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="icon-circle icon-accent icon-circle-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <div class="icon-square icon-primary icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+      <div class="icon-text"><span class="icon-square icon-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><span class="text-sm">Saved</span></div>
+      <div class="icon-text"><span class="icon-square icon-error icon-glow-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span><span class="text-sm">Error</span></div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST STACK ===== -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <!-- ===== RTX EFFECTS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">💎 RTX-Style Effects</h2>
+    <div class="demo-grid-3">
+      <div class="card p-4 text-center rtx"><span class="font-bold">RTX Gloss</span><div class="text-xs text-muted mt-1">.rtx</div></div>
+      <div class="card p-4 text-center rtx-gloss" style="background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;"><span class="font-bold">Gloss Shine</span><div class="text-xs opacity-75 mt-1">.rtx-gloss</div></div>
+      <div class="rtx-chrome p-4 rounded-xl text-center text-white"><span class="font-bold">Chrome</span><div class="text-xs opacity-75 mt-1">.rtx-chrome</div></div>
+      <div class="card p-4 text-center" style="overflow:visible;"><div class="rtx-reflect bg-primary text-white p-3 rounded-lg inline-block"><span class="font-bold">Reflect</span></div><div class="text-xs text-muted mt-2">.rtx-reflect</div></div>
+      <div class="card p-4 text-center rtx-env-map"><span class="font-bold">Env Map</span><div class="text-xs text-muted mt-1">.rtx-env-map</div></div>
+      <div class="card p-4 text-center rtx-light"><span class="font-bold">Light Src</span><div class="text-xs text-muted mt-1">.rtx-light</div></div>
+      <div class="card p-4 text-center rtx-specular"><span class="font-bold">Specular</span><div class="text-xs text-muted mt-1">.rtx-specular</div></div>
+      <div class="rtx-metal p-4 rounded-xl text-center text-white"><span class="font-bold">Metal</span><div class="text-xs opacity-75 mt-1">.rtx-metal</div></div>
+      <div class="card p-4 text-center rtx-rim-light"><span class="font-bold">Rim Light</span><div class="text-xs text-muted mt-1">.rtx-rim-light</div></div>
+      <span class="text-3xl font-900 rtx-chrome-text" style="grid-column:1/-1;text-align:center;">Chrome Text — .rtx-chrome-text</span>
+    </div>
+  </div>
+
+  <!-- ===== IMPROVED SELECT & TOGGLE ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🎛️ Improved Select & Toggle</h2>
+    <div class="demo-grid-3">
+      <div>
+        <label class="text-sm font-semibold mb-1 block">Enhanced Select</label>
+        <select class="select-enhanced">
+          <option>Option 1</option>
+          <option>Option 2</option>
+          <option>Option 3</option>
+        </select>
+        <span class="code-sample">.select-enhanced</span>
+      </div>
+      <div>
+        <label class="text-sm font-semibold mb-1 block">Small Select</label>
+        <select class="select-enhanced select-enhanced-sm">
+          <option>Small</option>
+          <option>Option</option>
+        </select>
+        <span class="code-sample">.select-enhanced-sm</span>
+      </div>
+      <div>
+        <label class="text-sm font-semibold mb-1 block">Large Select</label>
+        <select class="select-enhanced select-enhanced-lg">
+          <option>Large option</option>
+          <option>Another</option>
+        </select>
+        <span class="code-sample">.select-enhanced-lg</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label class="text-sm font-semibold mb-1 block">Enhanced Toggle</label>
+        <label class="switch-labeled"><input type="checkbox" class="switch-enhanced" checked> <span class="switch-label">Primary (default)</span></label>
+        <label class="switch-labeled"><input type="checkbox" class="switch-enhanced switch-enhanced-secondary"> <span class="switch-label">Secondary</span></label>
+        <label class="switch-labeled"><input type="checkbox" class="switch-enhanced switch-enhanced-accent"> <span class="switch-label">Accent</span></label>
+        <label class="switch-labeled"><input type="checkbox" class="switch-enhanced switch-enhanced-success" checked> <span class="switch-label">Success</span></label>
+        <label class="switch-labeled"><input type="checkbox" class="switch-enhanced switch-enhanced-error"> <span class="switch-label">Error</span></label>
+        <span class="code-sample">.switch-enhanced</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label class="text-sm font-semibold mb-1 block">Sizes</label>
+        <label class="switch-labeled"><input type="checkbox" class="switch-enhanced switch-enhanced-sm"> <span class="switch-label">Small</span></label>
+        <label class="switch-labeled"><input type="checkbox" class="switch-enhanced" checked> <span class="switch-label">Default</span></label>
+        <label class="switch-labeled"><input type="checkbox" class="switch-enhanced switch-enhanced-lg" checked> <span class="switch-label">Large</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST (CLICK) ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🍞 Toast with Click</h2>
+    <div class="demo-flex">
+      <button class="btn btn-sm btn-primary" onclick="showToast('Hello from super.css!', 'primary')">Primary Toast</button>
+      <button class="btn btn-sm btn-success" onclick="showToast('Operation successful!', 'success')">Success Toast</button>
+      <button class="btn btn-sm btn-error" onclick="showToast('Error occurred!', 'error')">Error Toast</button>
+      <button class="btn btn-sm btn-warning" onclick="showToast('Warning message', 'warning')">Warning Toast</button>
+      <button class="btn btn-sm btn-info" onclick="showToast('Information', 'info')">Info Toast</button>
+      <button class="btn btn-sm btn-ghost" onclick="showToast('Custom message with icon ✨', 'primary', 5000)">5s Duration</button>
+    </div>
+    <p class="text-xs text-muted mt-2">Click any button → toast slides in. Click the toast to dismiss.</p>
+  </div>
+
+  <!-- ===== ENHANCED 3D ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">🧊 Enhanced 3D Animations</h2>
+    <div class="demo-grid-3">
+      <div class="card p-4 text-center">
+        <div class="perspective-3d">
+          <div class="card-3d bg-primary text-white p-6 rounded-xl font-bold">Hover me!</div>
+        </div>
+        <span class="code-sample mt-1">.card-3d:hover</span>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="card-3d-tilt bg-secondary text-white p-6 rounded-xl font-bold" style="cursor:pointer;" 
+             onmousemove="this.style.setProperty('--tilt-x', ((event.offsetX/this.offsetWidth)-0.5)*20)"
+             onmouseleave="this.style.setProperty('--tilt-x', '0')">
+          Mouse Follow
+        </div>
+        <span class="code-sample mt-1">.card-3d-tilt + JS mouse</span>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="card-3d-tilt-glow bg-primary text-white p-6 rounded-xl font-bold" style="cursor:pointer;"
+             onmousemove="this.style.setProperty('--tilt-x', ((event.offsetX/this.offsetWidth)-0.5)*20); this.style.setProperty('--tilt-y', ((event.offsetY/this.offsetHeight)-0.5)*20)"
+             onmouseleave="this.style.setProperty('--tilt-x', '0'); this.style.setProperty('--tilt-y', '0')">
+          3D + Glow
+        </div>
+        <span class="code-sample mt-1">.card-3d-tilt-glow + JS</span>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="animate-float-3d-enhanced bg-secondary text-white w-20 h-20 mx-auto rounded-xl flex items-center justify-center font-bold">3D</div>
+        <span class="code-sample mt-1">.animate-float-3d-enhanced</span>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="flip-card-enhanced mx-auto">
+          <div class="flip-card-enhanced-inner">
+            <div class="flip-card-enhanced-front">Hover → Flip</div>
+            <div class="flip-card-enhanced-back">Back side!</div>
+          </div>
+        </div>
+        <span class="code-sample mt-1">.flip-card-enhanced</span>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="flip-card-enhanced flip-card-enhanced-vertical mx-auto">
+          <div class="flip-card-enhanced-inner">
+            <div class="flip-card-enhanced-front bg-accent">Vertical</div>
+            <div class="flip-card-enhanced-back bg-success">Flip!</div>
+          </div>
+        </div>
+        <span class="code-sample mt-1">vertical flip</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VFX HOVER EFFECTS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">⚡ VFX Hover Effects</h2>
+    <div class="demo-grid-4">
+      <div class="card p-3 text-center vfx-glow-hover">.vfx-glow-hover</div>
+      <div class="card p-3 text-center vfx-border-glow">.vfx-border-glow</div>
+      <div class="card p-3 text-center vfx-scale-glow">.vfx-scale-glow</div>
+      <div class="card p-3 text-center vfx-lift">.vfx-lift</div>
+      <div class="card p-3 text-center vfx-shimmer">.vfx-shimmer</div>
+      <div class="card p-3 text-center vfx-color-shift">.vfx-color-shift</div>
+      <div class="card p-3 text-center vfx-rotate-hover">.vfx-rotate-hover</div>
+      <div class="card p-3 text-center vfx-skew-hover">.vfx-skew-hover</div>
+      <div class="card p-3 text-center vfx-bright-hover">.vfx-bright-hover</div>
+      <div class="card p-3 text-center vfx-saturate-hover">.vfx-saturate-hover</div>
+      <div class="card p-3 text-center vfx-gray-hover">.vfx-gray-hover</div>
+      <div class="card p-3 text-center vfx-hue-hover">.vfx-hue-hover</div>
+      <div class="card p-3 text-center vfx-drop-shadow-hover">.vfx-drop-shadow</div>
+      <div class="card p-3 text-center vfx-outline-hover">.vfx-outline-hover</div>
+      <div class="card p-3 text-center vfx-blend-hover">.vfx-blend-hover</div>
+      <div class="card p-3 text-center vfx-ripple">.vfx-ripple</div>
+    </div>
+  </div>
+
+  <!-- ===== NEW ANIMATIONS ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">✨ More Animations</h2>
+    <div class="demo-flex">
+      <div class="animate-flicker bg-primary text-white p-3 rounded-lg">Flicker</div>
+      <div class="animate-neon-pulse bg-primary text-white p-3 rounded-lg">Neon Pulse</div>
+      <div class="animate-rainbow-text font-bold p-3">Rainbow Text</div>
+      <div class="animate-wave text-primary text-3xl">👋</div>
+      <div class="animate-spin-slow text-primary text-2xl">⏳</div>
+      <div class="animate-breathe bg-secondary text-white p-3 rounded-lg">Breathe</div>
+      <div class="animate-drift bg-accent text-white p-3 rounded-lg">Drift</div>
+    </div>
+  </div>
+
+  <!-- ===== EXTRA UTILITIES ===== -->
+  <div class="demo-section">
+    <h2 class="section-title">📐 Extra Utilities</h2>
+    <div class="demo-flex">
+      <div class="aspect-square bg-primary text-white w-16 flex items-center justify-center rounded-lg font-bold">1:1</div>
+      <div class="aspect-video bg-secondary text-white w-32 flex items-center justify-center rounded-lg text-xs">16:9</div>
+      <div class="aspect-portrait bg-accent text-white w-12 flex items-center justify-center rounded-lg text-xs">3:4</div>
+      <div class="writing-vertical bg-primary text-white p-2 rounded-lg text-xs">Vertical</div>
+    </div>
+  </div>
+
+  <!-- ===== QUICK DOCS ===== -->
+  <div class="demo-section docs-box">
+    <h2 class="section-title">📖 Quick Docs — How to Use</h2>
+    <div class="docs-subtitle">📦 Installation</div>
+    <div class="docs-text">Add this to your HTML <code class="docs-inline-code">&lt;head&gt;</code>:</div>
+    <code class="docs-block-code">&lt;link rel="stylesheet" href="super.css"&gt;</code>
+
+    <div class="docs-subtitle">🎨 Using Classes</div>
+    <div class="docs-text">Just add classes to your HTML elements:</div>
+    <code class="docs-block-code">&lt;button class="btn btn-primary btn-lg rounded-xl shadow-lg"&gt;Click Me&lt;/button&gt;
+&lt;div class="bg-gradient text-white p-6 rounded-xl card card-hover"&gt;Card&lt;/div&gt;
+&lt;span class="text-gradient-rainbow font-900 text-2xl"&gt;Rainbow Text&lt;/span&gt;</code>
+
+    <div class="docs-subtitle">🌓 Themes</div>
+    <div class="docs-text">Use <code class="docs-inline-code">data-theme</code> attribute on any element:</div>
+    <code class="docs-block-code">&lt;html data-theme="forest"&gt;  &lt;!-- Forest theme --&gt;
+&lt;html data-theme="dark"&gt;     &lt;!-- Dark mode --&gt;
+&lt;html data-theme="cyberpunk"&gt; &lt;!-- Cyberpunk neon --&gt;
+&lt;div data-theme="dracula"&gt;    &lt;!-- Scoped theme --&gt;</code>
+
+    <div class="docs-subtitle">📱 Responsive</div>
+    <div class="docs-text">Prefix classes with breakpoints: <code class="docs-inline-code">sm:</code> <code class="docs-inline-code">md:</code> <code class="docs-inline-code">lg:</code> <code class="docs-inline-code">xl:</code> <code class="docs-inline-code">2xl:</code></div>
+    <code class="docs-block-code">&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4"&gt;
+  &lt;div class="p-4 sm:p-6 lg:p-8"&gt;Responsive padding&lt;/div&gt;
+&lt;/div&gt;</code>
+
+    <div class="docs-subtitle">🎭 States</div>
+    <div class="docs-text">Use state prefixes: <code class="docs-inline-code">hover:</code> <code class="docs-inline-code">focus:</code> <code class="docs-inline-code">active:</code> <code class="docs-inline-code">group-hover:</code> <code class="docs-inline-code">disabled:</code> <code class="docs-inline-code">checked:</code> <code class="docs-inline-code">even:</code> <code class="docs-inline-code">odd:</code> <code class="docs-inline-code">visited:</code> <code class="docs-inline-code">required:</code> <code class="docs-inline-code">valid:</code> <code class="docs-inline-code">invalid:</code></div>
+    <code class="docs-block-code">&lt;button class="hover:bg-primary hover:text-white hover:scale-105 hover:shadow-lg"&gt;
+  Hover over me!
+&lt;/button&gt;
+&lt;input class="focus:ring-2 focus:border-primary focus:outline-none"&gt;</code>
+
+    <div class="docs-subtitle">🎬 Animations</div>
+    <div class="docs-text">Add animation class + control timing:</div>
+    <code class="docs-block-code">&lt;div class="animate-fade-in duration-2s delay-0.5s"&gt;Fades in&lt;/div&gt;
+&lt;div class="animate-bounce-in animate-twice"&gt;Bounces twice&lt;/div&gt;
+&lt;div class="animate-spin-slow animate-reverse"&gt;Spins reverse&lt;/div&gt;</code>
+
+    <div class="docs-subtitle">💎 RTX Effects</div>
+    <div class="docs-text">Add RTX classes for ray-tracing style effects:</div>
+    <code class="docs-block-code">&lt;div class="rtx-gloss"&gt;Glossy reflection&lt;/div&gt;
+&lt;div class="rtx-chrome"&gt;Chrome surface&lt;/div&gt;
+&lt;div class="rtx-reflect"&gt;Ground reflection&lt;/div&gt;
+&lt;span class="rtx-chrome-text"&gt;Chrome text&lt;/span&gt;
+&lt;div class="rtx-metal"&gt;Metallic surface&lt;/div&gt;</code>
+
+    <div class="docs-subtitle">⚡ VFX on Hover</div>
+    <div class="docs-text">Add VFX classes for interactive hover effects:</div>
+    <code class="docs-block-code">&lt;div class="vfx-glow-hover"&gt;Glows on hover&lt;/div&gt;
+&lt;div class="vfx-lift"&gt;Lifts on hover&lt;/div&gt;
+&lt;div class="vfx-shimmer"&gt;Shimmer effect&lt;/div&gt;
+&lt;div class="vfx-color-shift"&gt;Changes color&lt;/div&gt;
+&lt;div class="vfx-rotate-hover"&gt;Rotates on hover&lt;/div&gt;</code>
+
+    <div class="docs-subtitle">🎯 Gradient Text</div>
+    <code class="docs-block-code">&lt;span class="text-gradient-primary"&gt;Primary gradient&lt;/span&gt;
+&lt;span class="text-gradient-rainbow"&gt;Rainbow text&lt;/span&gt;
+&lt;span class="text-gradient-fire"&gt;Fire gradient&lt;/span&gt;</code>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="text-center py-8" style="color:color-mix(in srgb, currentColor 50%, transparent);">
+    <p class="font-bold text-gradient-primary text-lg">super.css v2.0</p>
+    <p class="text-sm">108,554 Utility Classes · Zero JS · Pure CSS Framework</p>
+    <p class="text-xs mt-1">Add <code class="code-sample">&lt;link rel="stylesheet" href="super.css"&gt;</code> to use</p>
+    <div class="flex gap-2 justify-center mt-3 flex-wrap">
+      <span class="tag">✅ 108K+ classes</span>
+      <span class="tag">✅ 35+ themes</span>
+      <span class="tag">✅ RTL Support</span>
+      <span class="tag">✅ 5 Breakpoints</span>
+      <span class="tag">✅ 14 States</span>
+      <span class="tag">✅ 22 Colors</span>
+      <span class="tag">✅ Zero JS</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== THEMES =====
+const themes = [
+  ["Light","light"],["Dark","dark"],["Forest","forest"],["Ocean","ocean"],["Sunset","sunset"],
+  ["Midnight","midnight"],["Candy","candy"],["Retro","retro"],["Dracula","dracula"],
+  ["Winter","winter"],["Cyberpunk","cyberpunk"],["Cupcake","cupcake"],["Bumblebee","bumblebee"],
+  ["Emerald","emerald"],["Corporate","corporate"],["Synthwave","synthwave"],["Valentine","valentine"],
+  ["Halloween","halloween"],["Garden","garden"],["Aqua","aqua"],["Lofi","lofi"],
+  ["Pastel","pastel"],["Fantasy","fantasy"],["Wireframe","wireframe"],["Black","black"],
+  ["Luxury","luxury"],["Cmyk","cmyk"],["Autumn","autumn"],["Business","business"],
+  ["Acid","acid"],["Lemonade","lemonade"],["Night","night"],["Coffee","coffee"],
+  ["Dim","dim"],["Nord","nord"],["Caramellatte","caramellatte"],["Abyss","abyss"],["Silk","silk"]
+];
+
+const themeGrid = document.getElementById("theme-grid");
+themes.forEach(([label, val]) => {
+  const btn = document.createElement("button");
+  btn.className = "theme-btn";
+  btn.textContent = label;
+  btn.dataset.theme = val;
+  btn.onclick = () => { setTheme(val); document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); };
+  if (val === "light") btn.classList.add("active");
+  themeGrid.appendChild(btn);
+});
+
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("super-theme", t);
+}
+
+function resetTheme() {
+  const t = localStorage.getItem("super-theme") || "light";
+  setTheme(t);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === t));
+}
+
+// Restore saved theme
+const saved = localStorage.getItem("super-theme");
+if (saved) { setTheme(saved); document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === saved)); }
+
+// ===== TOAST =====
+function showToast(msg, type, duration) {
+  type = type || 'primary';
+  duration = duration || 3000;
+  const icons = {primary:'📌',success:'✅',error:'❌',warning:'⚠️',info:'ℹ️'};
+  const toast = document.createElement('div');
+  toast.className = 'toast-enhanced toast-enhanced-' + type;
+  toast.innerHTML = `<span>${icons[type] || '📌'}</span><span>${msg}</span>`;
+  toast.onclick = function() { this.style.opacity = '0'; this.style.transform = 'translateX(100%)'; setTimeout(() => this.remove(), 300); };
+  toast.style.transition = 'all 0.3s ease-out';
+  document.getElementById('toast-stack').appendChild(toast);
+  setTimeout(() => { if (toast.parentNode) { toast.style.opacity = '0'; toast.style.transform = 'translateX(100%)'; setTimeout(() => toast.remove(), 300); } }, duration);
+}
+
+// ===== FORCE HOVER =====
+function toggleForceHover() {
+  document.getElementById("main-content").classList.toggle("is-hovered", document.getElementById("force-hover").checked);
+}
+
+// ===== CLASS VIEWER =====
+async function showClasses() {
+  const viewer = document.getElementById("class-viewer");
+  const list = document.getElementById("class-list");
+  const count = document.getElementById("class-count");
+  viewer.classList.add("open");
+  list.innerHTML = '<div class="w-full text-center text-sm" style="color:color-mix(in srgb, currentColor 50%, transparent);">Loading...</div>';
+  
+  // Fetch super.css and extract classes
+  try {
+    const res = await fetch("super.css");
+    const css = await res.text();
+    const classes = new Set();
+    for (const line of css.split("\n")) {
+      const trimmed = line.trim();
+      if (trimmed.includes("{")) {
+        const before = trimmed.split("{")[0];
+        for (const sel of before.split(",")) {
+          const s = sel.trim();
+          if (s.startsWith(".")) {
+            for (const part of s.split(/\s+/)) {
+              if (part.startsWith(".")) {
+                classes.add(part.replace(/::?[\w-]+/g, "").replace(/\[.*?\]/g, "").replace(/:[\w-]+/g, "").split(":")[0].replace(/[{}]/g, ""));
+              }
+            }
+          }
+        }
+      }
+    }
+    const sorted = [...classes].filter(c => c.length > 1 && c.startsWith(".")).sort();
+    count.textContent = sorted.length;
+    list.innerHTML = sorted.map(c => `<span onclick="copyClass('${c}')" title="Click to copy">${c}</span>`).join("");
+  } catch(e) {
+    list.innerHTML = `<div class="w-full text-center text-sm" style="color:var(--error);">Error loading: ${e.message}</div>`;
+  }
+}
+
+function closeClasses() {
+  document.getElementById("class-viewer").classList.remove("open");
+}
+
+function filterClasses() {
+  const q = document.getElementById("class-search").value.toLowerCase();
+  document.querySelectorAll("#class-list span").forEach(el => {
+    el.style.display = el.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+
+function copyClass(c) {
+  navigator.clipboard.writeText(c).then(() => {
+    const el = event.target;
+    const orig = el.textContent;
+    el.textContent = "✅ Copied!";
+    el.style.background = "var(--success)";
+    el.style.color = "#fff";
+    setTimeout(() => { el.textContent = orig; el.style.background = ""; el.style.color = ""; }, 800);
+  });
+}
+
+// Close on backdrop click
+document.getElementById("class-viewer").addEventListener("click", function(e) {
+  if (e.target === this) closeClasses();
+});
+
+// Keyboard shortcut
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeClasses();
+});
+</script>
+
+</body>
+</html>

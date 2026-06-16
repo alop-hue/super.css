@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyberpunk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-glass">
+  <div class="navbar-brand text-gradient-rainbow font-900">CYBER.SHOP</div>
+  <div class="navbar-nav">
+    <a class="navbar-link active">All Products</a>
+    <a class="navbar-link">Electronics</a>
+    <a class="navbar-link">Clothing</a>
+    <a class="navbar-link">Accessories</a>
+    <a class="navbar-link">Sale</a>
+  </div>
+  <div class="flex gap-3 items-center">
+    <div class="indicator">
+      <button class="btn btn-ghost btn-sm">Cart</button>
+      <span class="indicator-item">3</span>
+    </div>
+  </div>
+</nav>
+
+<div class="container mx-auto p-6">
+
+  <div class="mb-6">
+    <div class="breadcrumb">
+      <a class="breadcrumb-item">Home</a>
+      <a class="breadcrumb-item">Shop</a>
+      <span class="breadcrumb-item active">All Products</span>
+    </div>
+    <h1 class="text-4xl font-900 text-gradient-fire mt-2">Products</h1>
+    <p class="text-muted text-lg">Discover our latest collection</p>
+  </div>
+
+  <div class="flex flex-wrap gap-6 mb-8">
+    <div style="flex:1;min-width:200px;">
+      <div class="card p-4">
+        <h3 class="font-bold text-sm mb-3">Filter by</h3>
+        <div class="flex flex-col gap-4">
+          <div>
+            <label class="text-xs font-semibold uppercase text-muted">Category</label>
+            <div class="flex flex-col gap-1 mt-1">
+              <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm" checked> All</label>
+              <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm"> Electronics</label>
+              <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm"> Clothing</label>
+              <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm"> Accessories</label>
+              <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm"> Home</label>
+            </div>
+          </div>
+          <hr class="divider">
+          <div>
+            <label class="text-xs font-semibold uppercase text-muted">Price Range</label>
+            <div class="flex gap-2 mt-1">
+              <input class="input input-sm" placeholder="Min" style="width:80px;">
+              <input class="input input-sm" placeholder="Max" style="width:80px;">
+            </div>
+          </div>
+          <hr class="divider">
+          <div>
+            <label class="text-xs font-semibold uppercase text-muted">Rating</label>
+            <div class="flex flex-col gap-1 mt-1">
+              <label class="flex items-center gap-2 text-sm"><input type="radio" class="radio radio-sm" name="rating"> 4★ & above</label>
+              <label class="flex items-center gap-2 text-sm"><input type="radio" class="radio radio-sm" name="rating"> 3★ & above</label>
+              <label class="flex items-center gap-2 text-sm"><input type="radio" class="radio radio-sm" name="rating"> 2★ & above</label>
+            </div>
+          </div>
+          <hr class="divider">
+          <button class="btn btn-primary btn-sm btn-block">Apply Filters</button>
+          <button class="btn btn-ghost btn-sm btn-block">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:4;">
+      <div class="flex justify-between items-center mb-4">
+        <p class="text-sm text-muted">Showing 12 of 48 products</p>
+        <select class="select select-sm">
+          <option>Sort: Latest</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Best Rating</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div class="card card-hover p-4 flex flex-col gap-3">
+          <div class="bg-alt rounded-xl" style="height:160px;display:flex;align-items:center;justify-content:center;font-size:2rem;">📱</div>
+          <span class="badge badge-sm badge-primary">New</span>
+          <h3 class="font-bold">Wireless Headphones</h3>
+          <p class="text-sm text-muted">Premium noise-cancelling</p>
+          <div class="flex items-center gap-1 text-sm">
+            <span class="rating">
+              <span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star">★</span>
+            </span>
+            <span class="text-muted">(42)</span>
+          </div>
+          <div class="flex justify-between items-center mt-auto">
+            <span class="text-xl font-900 text-gradient-primary">$149</span>
+            <button class="btn btn-primary btn-sm">Add</button>
+          </div>
+        </div>
+        <div class="card card-hover p-4 flex flex-col gap-3">
+          <div class="bg-alt rounded-xl" style="height:160px;display:flex;align-items:center;justify-content:center;font-size:2rem;">⌚</div>
+          <span class="badge badge-sm badge-accent">Sale</span>
+          <h3 class="font-bold">Smart Watch Pro</h3>
+          <p class="text-sm text-muted">Fitness & health tracker</p>
+          <div class="flex items-center gap-1 text-sm">
+            <span class="rating">
+              <span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span>
+            </span>
+            <span class="text-muted">(128)</span>
+          </div>
+          <div class="flex justify-between items-center mt-auto">
+            <span class="text-xl font-900 text-gradient-fire">$249</span>
+            <button class="btn btn-primary btn-sm">Add</button>
+          </div>
+        </div>
+        <div class="card card-hover p-4 flex flex-col gap-3">
+          <div class="bg-alt rounded-xl" style="height:160px;display:flex;align-items:center;justify-content:center;font-size:2rem;">🎒</div>
+          <h3 class="font-bold">Urban Backpack</h3>
+          <p class="text-sm text-muted">Waterproof, 25L capacity</p>
+          <div class="flex items-center gap-1 text-sm">
+            <span class="rating">
+              <span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star">★</span>
+            </span>
+            <span class="text-muted">(67)</span>
+          </div>
+          <div class="flex justify-between items-center mt-auto">
+            <span class="text-xl font-900">$89</span>
+            <button class="btn btn-primary btn-sm">Add</button>
+          </div>
+        </div>
+        <div class="card card-hover p-4 flex flex-col gap-3">
+          <div class="bg-alt rounded-xl" style="height:160px;display:flex;align-items:center;justify-content:center;font-size:2rem;">👟</div>
+          <span class="badge badge-sm badge-success">Popular</span>
+          <h3 class="font-bold">Running Shoes</h3>
+          <p class="text-sm text-muted">Lightweight, breathable</p>
+          <div class="flex items-center gap-1 text-sm">
+            <span class="rating">
+              <span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span>
+            </span>
+            <span class="text-muted">(203)</span>
+          </div>
+          <div class="flex justify-between items-center mt-auto">
+            <span class="text-xl font-900">$129</span>
+            <button class="btn btn-primary btn-sm">Add</button>
+          </div>
+        </div>
+        <div class="card card-hover p-4 flex flex-col gap-3">
+          <div class="bg-alt rounded-xl" style="height:160px;display:flex;align-items:center;justify-content:center;font-size:2rem;">💻</div>
+          <h3 class="font-bold">Laptop Stand</h3>
+          <p class="text-sm text-muted">Ergonomic aluminum stand</p>
+          <div class="flex items-center gap-1 text-sm">
+            <span class="rating">
+              <span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star">★</span><span class="rating-star">★</span>
+            </span>
+            <span class="text-muted">(34)</span>
+          </div>
+          <div class="flex justify-between items-center mt-auto">
+            <span class="text-xl font-900">$59</span>
+            <button class="btn btn-primary btn-sm">Add</button>
+          </div>
+        </div>
+        <div class="card card-hover p-4 flex flex-col gap-3">
+          <div class="bg-alt rounded-xl" style="height:160px;display:flex;align-items:center;justify-content:center;font-size:2rem;">🎧</div>
+          <span class="badge badge-sm badge-warning">Limited</span>
+          <h3 class="font-bold">Earbuds Pro</h3>
+          <p class="text-sm text-muted">Wireless, noise isolation</p>
+          <div class="flex items-center gap-1 text-sm">
+            <span class="rating">
+              <span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star filled">★</span><span class="rating-star">★</span>
+            </span>
+            <span class="text-muted">(91)</span>
+          </div>
+          <div class="flex justify-between items-center mt-auto">
+            <span class="text-xl font-900">$179</span>
+            <button class="btn btn-primary btn-sm">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pagination mt-6 justify-center">
+        <span class="pagination-item disabled">«</span>
+        <span class="pagination-item active">1</span>
+        <span class="pagination-item">2</span>
+        <span class="pagination-item">3</span>
+        <span class="pagination-item">4</span>
+        <span class="pagination-item">»</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nord">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — super.css</title>
+  <link rel="stylesheet" href="../super.css">
+</head>
+<body class="bg-body text-body">
+
+<nav class="navbar navbar-glass-primary">
+  <div class="navbar-brand text-gradient-primary font-900">super.blog</div>
+  <div class="navbar-nav">
+    <a class="navbar-link active">Home</a>
+    <a class="navbar-link">Articles</a>
+    <a class="navbar-link">Categories</a>
+    <a class="navbar-link">About</a>
+    <a class="navbar-link">Contact</a>
+  </div>
+  <div class="flex gap-2 items-center">
+    <input class="input input-sm" placeholder="Search articles..." style="width:180px;">
+  </div>
+</nav>
+
+<div class="container mx-auto p-6">
+
+  <div class="flex flex-wrap gap-6">
+    <div class="flex-1 min-w-0" style="flex:2;">
+
+      <div class="mb-6">
+        <div class="breadcrumb">
+          <a class="breadcrumb-item">Home</a>
+          <span class="breadcrumb-item active">Blog</span>
+        </div>
+        <h1 class="text-4xl font-900 mt-2">The super.css Blog</h1>
+        <p class="text-muted text-lg">Articles about CSS, design, and front-end development</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+        <div class="card card-hover p-0">
+          <div class="p-6">
+            <div class="flex gap-2 mb-3">
+              <span class="badge badge-primary">CSS</span>
+              <span class="badge badge-soft-primary">Tutorial</span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Getting Started with Utility-First CSS</h2>
+            <p class="text-muted mb-4">Learn how to build modern interfaces using utility-first CSS frameworks. No custom CSS, no bloat — just composition.</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar avatar-sm bg-primary text-white font-bold">A</div>
+              <div>
+                <p class="text-sm font-semibold">Alex Morgan</p>
+                <p class="text-xs text-muted">May 15, 2026 · 8 min read</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-hover p-0">
+          <div class="p-6">
+            <div class="flex gap-2 mb-3">
+              <span class="badge badge-accent">Design</span>
+              <span class="badge badge-soft-accent">Trends</span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">The Rise of Glassmorphism in Modern UI</h2>
+            <p class="text-muted mb-4">Frosted glass effects are everywhere. Here's how to implement them purely with CSS and make them accessible.</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar avatar-sm bg-accent text-white font-bold">S</div>
+              <div>
+                <p class="text-sm font-semibold">Sarah Chen</p>
+                <p class="text-xs text-muted">May 12, 2026 · 5 min read</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-hover p-0">
+          <div class="p-6">
+            <div class="flex gap-2 mb-3">
+              <span class="badge badge-success">Performance</span>
+              <span class="badge badge-soft-success">Optimization</span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Zero-JS Frameworks: The Future of CSS</h2>
+            <p class="text-muted mb-4">Why the next generation of CSS frameworks is moving toward zero JavaScript dependencies and pure stylesheet power.</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar avatar-sm bg-success text-white font-bold">M</div>
+              <div>
+                <p class="text-sm font-semibold">Marcus Lee</p>
+                <p class="text-xs text-muted">May 8, 2026 · 6 min read</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-hover p-0">
+          <div class="p-6">
+            <div class="flex gap-2 mb-3">
+              <span class="badge badge-warning">Tips</span>
+              <span class="badge badge-soft-warning">Workflow</span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">10 CSS Tricks Every Developer Should Know</h2>
+            <p class="text-muted mb-4">From container queries to cascade layers — here are the most impactful CSS features that will change how you write styles.</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar avatar-sm bg-warning text-white font-bold">J</div>
+              <div>
+                <p class="text-sm font-semibold">Jamie Rivera</p>
+                <p class="text-xs text-muted">May 3, 2026 · 10 min read</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pagination mt-8 justify-center">
+        <span class="pagination-item active">1</span>
+        <span class="pagination-item">2</span>
+        <span class="pagination-item">3</span>
+        <span class="pagination-item">4</span>
+        <span class="pagination-item">»</span>
+      </div>
+
+    </div>
+
+    <div style="flex:1;min-width:280px;">
+      <div class="card p-6 mb-6">
+        <h3 class="font-bold text-lg mb-3">About the Blog</h3>
+        <p class="text-sm text-muted">Curated articles about modern CSS, UI design patterns, and front-end architecture. Updated weekly.</p>
+      </div>
+
+      <div class="card p-6 mb-6">
+        <h3 class="font-bold text-lg mb-3">Categories</h3>
+        <div class="flex flex-col gap-2">
+          <a class="flex justify-between items-center p-2 rounded-lg bg-hover text-sm"><span>CSS & Frameworks</span><span class="badge badge-sm badge-primary">12</span></a>
+          <a class="flex justify-between items-center p-2 rounded-lg bg-hover text-sm"><span>Design Patterns</span><span class="badge badge-sm badge-accent">8</span></a>
+          <a class="flex justify-between items-center p-2 rounded-lg bg-hover text-sm"><span>Performance</span><span class="badge badge-sm badge-success">6</span></a>
+          <a class="flex justify-between items-center p-2 rounded-lg bg-hover text-sm"><span>Tutorials</span><span class="badge badge-sm badge-info">15</span></a>
+          <a class="flex justify-between items-center p-2 rounded-lg bg-hover text-sm"><span>News</span><span class="badge badge-sm badge-warning">4</span></a>
+        </div>
+      </div>
+
+      <div class="card p-6 mb-6">
+        <h3 class="font-bold text-lg mb-3">Popular Tags</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag tag-primary">css</span>
+          <span class="tag">design</span>
+          <span class="tag tag-primary">utility</span>
+          <span class="tag">framework</span>
+          <span class="tag tag-primary">layout</span>
+          <span class="tag">grid</span>
+          <span class="tag tag-primary">flexbox</span>
+          <span class="tag">animation</span>
+          <span class="tag tag-primary">3D</span>
+          <span class="tag">themes</span>
+          <span class="tag tag-primary">rtl</span>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <h3 class="font-bold text-lg mb-3">Trending Posts</h3>
+        <div class="flex flex-col gap-3">
+          <div class="flex gap-3 items-start">
+            <div class="avatar bg-primary text-white text-xs font-bold flex-shrink-0">1</div>
+            <div>
+              <p class="text-sm font-semibold">CSS Container Queries Guide</p>
+              <p class="text-xs text-muted">2 days ago</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="avatar bg-accent text-white text-xs font-bold flex-shrink-0">2</div>
+            <div>
+              <p class="text-sm font-semibold">Theme Switching with CSS</p>
+              <p class="text-xs text-muted">5 days ago</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="avatar bg-success text-white text-xs font-bold flex-shrink-0">3</div>
+            <div>
+              <p class="text-sm font-semibold">Building a Design System</p>
+              <p class="text-xs text-muted">1 week ago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider">
+<div class="container mx-auto p-6 text-center text-muted text-sm">
+  <p>&copy; 2026 super.css Blog. Built with <span class="text-gradient-primary font-bold">pure CSS</span>.</p>
+</div>
+
+</body>
+</html>
